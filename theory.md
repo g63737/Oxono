@@ -28,7 +28,7 @@ Le compilateur affiche une erreur car l'attribut x est privé, donc on ne peutpa
     y += dy;
 } "
 
-Qu’affiche maintenant le programme ? 
+#### Qu’affiche maintenant le programme ? 
 
 le programme affiche "méthode move(int, int)" en plus de ce qu avait été affichée, cette méthode est une surcharge de la méthode move. 
 
@@ -41,6 +41,33 @@ le programme affiche "méthode move(int, int)" en plus de ce qu avait été affi
 } "
 
 le programme affiche un erreur car pour surcharger une méthode il faut soit, modifier le nombre de paramètre, soit au minimum changer le type d'un paramètre, or ici, aucune modification n'a été faite
+
+# Exercice 3
+
+### Modifiez le constructeur sans paramètre comme suit (ajout de l’appel println) :
+
+" public Point() {
+    System.out.println("test");
+    this(0,0);
+}"
+
+#### Quelle erreur obtient-on ?
+
+Lorsqu'on initialise un constructeur, la première instruction doit comporter l'appel 'this' avant toutes autres instructions, ici dans ce test ce n'est pas le cas
+
+### Supprimez l’autre constructeur. La classe Point ne définit plus aucun constructeur.
+
+#### Obtient-on toujours une erreur ? Pourquoi ?
+
+on obtient une erreur car le constructeur qui existait sans paramètre à été supprimé, il reste seulement l'autre constructeurou il faut mettre des paramètres, donc lorsqu'on veut instancier un nouveau point, il faut mettre des paramètres
+
+### Supprimez l’autre constructeur. La classe Point ne définit plus aucun constructeur.
+
+#### Obtient-on toujours une erreur ? Pourquoi ?
+#### Qu’affiche ce programme ?
+
+On obtient pas d'erreur car dans java il existe un constructeur par défaut sans paramètre qui est créer lorsqu'un constructeur n'est pas initialiser par le programmeur 
+
 
 
 
