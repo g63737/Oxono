@@ -12,6 +12,12 @@ public class Rectangle {
     }
 
     public boolean isInside(Point p){
+        Point lowerRight = new Point(upperLeft.getX() + width, upperLeft.getY() - height);
+        if (upperLeft.getX() <= p.getX() && p.getX() <= lowerRight.getX() && )
+
+
+        if( lowerRight.getX() <= p.getX() && )
+
         //TODO
         return true;
     }
@@ -20,7 +26,7 @@ public class Rectangle {
         this.upperLeft.move(dx,dy);
     }
 
-    
+
 
 
 
