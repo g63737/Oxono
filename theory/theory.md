@@ -126,6 +126,71 @@ p est référencer par l'instance Point et p2 est référencer par l'instance Ci
 
 elle est référencer par l'instance P
 
+# Exercice 6 
+
+### Qu’affiche ce programme ?
+
+il affiche le point à la position  (0;0)
+ensuite il affiche le point a la position (2,2)
+
+### Quelle(s) erreur(s) de compilation obtient-on si on modifie la première ligne comme suit :
+
+Point p = new ColoredPoint(2, 4, 0xFF0000FF);
+
+Les types ne sont pas compatible entre eux, cela provoque une erreur
+
+### Peut-on ajouter la ligne suivante au main ?
+
+ColoredPoint p2 = new Point(2, 4);
+
+il retourne la meme erreur quà l'exercice précédent
+
+### Peut-on remplacer le contenu de la méthode toString() de ColoredPoint via :
+
+Oui on peut remplacer meme si ca affichera quand meme la methode to String de la méthode Point
+
+### Quelle erreur obtient-on si l’on modifie la déclaration de la classe Point comme suit, expliquez :
+
+public class Point extends ColoredPoint { 
+    ...
+}
+
+Parce que coloredPoint dépend de la classe Point, c'est son parent, et non l'inverse 
+
+### Quelle erreur obtient-on si on déclare final la classe Point :
+public final class Point {
+...
+}
+
+On n'obtient pas d'erreur
+
+# Exercice 7
+
+### Peut-on ajouter la ligne suivante au main ?
+
+Object p3 = new Point(2, 4);
+
+Oui cela est possible car un Point est de type Objet 
+
+### Peut-on ajouter la ligne suivante au main ?
+
+Object p4 = new ColoredPoint(2, 4, 0xFF0000FF);
+
+cela ne marche pas car ColoredPoint dépends de Point qui dépend de Object
+
+### Peut-on ajouter la ligne suivante au main ?
+p.hashCode();
+
+oui on peut, cela permet de renvoyer la valeur de hachage de l'objet sur lequel elle est invoquée, ici qui est l'objet P de type Point
+
+
+
+
+
+
+
+
+
 
 
 
