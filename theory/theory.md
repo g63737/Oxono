@@ -183,6 +183,115 @@ p.hashCode();
 
 oui on peut, cela permet de renvoyer la valeur de hachage de l'objet sur lequel elle est invoquée, ici qui est l'objet P de type Point
 
+# Exercice 8
+
+### Quelle erreur de compilation obtenez-vous si vous ajoutez :
+System.out.println("test");
+
+l'instruction super(x,y) doit être la première instruction dans un constructeur qui dépends d'une autre classe
+
+### Quelle erreur de compilation obtenez-vous si vous supprimez la ligne : 
+super(x,y);
+
+l'instruction super(x,y) est utilisé afin d'appeler ou d'accéder à des membres définies sur l'objet parent. 
+
+### Après avoir supprimé la ligne au point précédent, ajoutez dans la classe Point le constructeur suivant :
+public Point() {
+    this(0,0);
+}
+
+(je comprend pas la question car le constructeur point est déjà dans cet état, mais l'erreur reste la même)
+
+# Exercice 9
+
+### ... Qu’affiche ce programme ?
+
+"constructor of A
+constructor of B
+constructor of C"
+
+ce bout de code montre comment l'héritage fonctionne en Java avec les constructeurs, on remarque ici que chaque classe appelle automatiquement le constructeur de sa classe parente avant d'exécuter son propre code, c'est pour cela que le constructeur de la classe A est exécuter en premier, car c'est la place la plus haute dans la hiérarchie des classes. Ensuite c'est le constructeur B qui est appelé et enfin, le constructeur C qui s'éxecute 
+
+###  Supprimez le constructeur de la classe C, qu’affiche maintenant le programme ?
+
+"constructor of A
+constructor of B"
+
+c'est la même justification que la question juste en haut à la différence que là, la classe C a un constructeur par défaut qui fait appel automatiquement la classe B car elle hérite de cette classe. Sans même définir de constructeur dans C, les constructeurs A et B continuent à être appelés. 
+
+
+### Après avoir remis le constructeur de la classe C, ajoutez dans chaque constructeur un appel explicite au constructeur de la super-classe (super();). Vérifiez que l’effet est bien identique
+
+l'effet reste bien identique, car Java ajoute automatiquement des appels si on les mets pas explecitement 
+
+### À votre avis, quelles sont les constructeurs de la classe Object ? Vérifiez en consultant la javadoc
+
+public Object()
+
+La classe Object est la classe racine de toutes les classes en Java. Toutes les classes en héritent directement ou indirectement. On remarque que le constructeur de la classe Object est un constructeur par défaut sans argument. 
+
+
+# Exercice 10
+
+### Qu’affiche ce programme ?
+
+le point p est à (0,0) et n'est pas "pinned" donc il peut se déplacer. Ensuite, après le premier déplacement grace a la méthode move(), il est à (1,1).
+Une fois qu'il est "pinned", il ne peut plus bouger, donc le deuxième appel à move() n'a pas d'effet, et le point reste donc a sa place (1,1)
+
+### Selon vous, quelle méthode move est exécutée :
+### ▷ celle de Point car la variable est déclarée de type Point ?
+### ▷ celle de PinnablePoint car l’objet référencé par la variable à ce moment-là est de type PinnablePoint ?
+
+c'est celle de PinnablePoint qui est exécuté car l'objet référencé par la variable à ce moment-là est de type PinnablePoint
+
+### Ajoutez une exception à la méthode move. Quelle erreur obtenez-vous ?
+
+ Cela crée un conflit parce que on ne peux pas surcharger une méthode de la classe parente avec une méthode qui ajoute une nouvelle exception vérifiée si l'originale ne l'a pas. Ici point ne déclare pas d'exeption, on ne peut donc pas ajouter throws exeption dans PinnablePoint 
+
+ ### Remplacez Exception par une IllegalStateException. Avez-vous toujours une erreur ? Pourquoi ?
+en remplaçant exception par IllegalStateException, on évite l'erreur de compilation parce que IllegalStateException est une exception non vérifiée. Cela fonctionne sans problème avec l'annotation @Override car la méthode parente n'a pas besoin de déclarer les exceptions non vérifiées.
+
+### Retirez la clause throws (mais gardez le throw), avez–vous une erreur ? 
+
+Non, ça marche parfaitement comme ça aussi car même si on enlève throw, la methode est toujours capable de lancer une exeption, en faisant ça c'est comme si je disais à Java que la méthode ne déclare pas d'exeption dans sa signature. 
+
+### Remplacez le type de retour par PinnablePoint, avez-vous une erreur ?
+
+Non, la méthode marche parfaitement, c'est juste que maintenant la valeur retourner sera de type PinnablePoint et non Point. 
+
+### Remplacez le type de retour par Object, obtenez-vous une erreur ? pourquoi ?
+
+Oui car la méthode move de PinnedPoint ne fais plus référence a Point donc cela cause un conflit entre les surcharges de méthode. 
+
+###  Remplacez le modificateur d’accès public par protected, quelle erreur obtienton ?
+
+Il faut que la méthode soit public car quand elle est protected, vu qu'elles ne sont pas dans le même package, il est impossible pour la méthode move() de PinnedPoint fasse référence à la méthode move() de Point
+
+### Dans la méthode move, que fait l’appel "super.move(...);" ?
+
+elle appel la méthode move de la classe parente Point. Ensuite elle effectue le déplacement des coordonnées x et y de l'objet PinnablePoint en fonction des valeurs dx et dy, mais seulement si l'objet n'est pas "pinned". Si l'objet est "pinned", le déplacement est empêché et une exception est levée.
+
+
+# Exercice 11
+
+### Ajoutez le mot clé protected devant la méthode move. Que constatez-vous ?
+
+Cela entraîne une erreur de compilation, car une méthode d'interface ne peut pas être protected, elles sont implicitements Public et doivent l'être 
+
+### Remplacez protected par public. Que constatez-vous ?
+
+Elles sont implicitements publique, le fait de préciser ne change rien. 
+
+### Modifiez la déclaration de la classe Point afin qu’elle implémente l’interface Movable :
+
+public class Point implements Movable {
+    ...
+}
+
+### Remplacez Point par Movable dans les déclarations de TestPolymorphisme. Qu’affiche le programme ?
+
+Le programme affiche qu'il y a un problème entre les valeurs de retour car l'implémentation de movable et la classe point n'as pas le même type de retour. 
+
 
 
 
