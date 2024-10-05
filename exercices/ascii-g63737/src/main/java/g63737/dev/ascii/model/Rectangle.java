@@ -13,16 +13,26 @@ public class Rectangle extends ColoredShape{
     }
 
     public boolean isInside(Point p){
-        Point lowerRight = new Point(upperLeft.getX() + width, upperLeft.getY() - height);
-        return this.upperLeft.getX() <= p.getX() && p.getX() <= lowerRight.getX() && lowerRight.getY() <= p.getY() && p.getY() <= this.upperLeft.getY();
+        int lowerRightX = (int) Math.round(upperLeft.getX() + width - 1);
+        int lowerRightY = (int) Math.round(upperLeft.getY() + height - 1);
+        return p.getX() >= upperLeft.getX() && p.getX() <= lowerRightX &&
+                p.getY() >= upperLeft.getY() && p.getY() <= lowerRightY;
     }
+
 
     public void move(double dx,double dy){
         this.upperLeft.move(dx,dy);
     }
 
+    public double getWidth() {
+        return this.width;
+    }
 
+    public double getHeight() {
+        return this.height;
+    }
 
-
-
+    public Point getUpperLeft() {
+        return this.upperLeft;
+    }
 }

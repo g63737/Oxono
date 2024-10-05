@@ -21,8 +21,10 @@ public class Point {
     }
 
     public double distanceTo(Point p1){
-        double distance = Math.pow(2,this.getX()- p1.getX()) + Math.pow(2,this.getY()- p1.getY());
-        return Math.sqrt(distance);
+        double distanceX = p1.x - this.x;
+        double distanceY =p1.y - this.y;
+        double distanceSquared = Math.pow(distanceX, 2) + Math.pow(distanceY, 2);
+        return Math.sqrt(distanceSquared);
     }
 
 

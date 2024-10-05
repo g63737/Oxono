@@ -4,6 +4,10 @@ public class AsciiPaint {
 
     private Drawing drawing;
 
+    public AsciiPaint(Drawing drawing) {
+        this.drawing = drawing;
+    }
+
     public void addCircle(double centerX, double centerY, double radius, char color){
         this.drawing.add(new Circle(new Point(centerX,centerY),radius,color));
     }
@@ -15,9 +19,9 @@ public class AsciiPaint {
         this.drawing.add(new Square(side,new Point(upperLeftX,upperLeftY),color));
     }
 
-    public char getColorAt(int x , int y){
-
-        return this.drawing.getShapeAt(new Point(x,y)).getColor();
+    public char getColorAt(double x , double y){
+        Shape shape = drawing.getShapeAt(new Point(x, y));
+        return shape == null ? ' ' : shape.getColor();
     }
 
     public int getWidth(){
