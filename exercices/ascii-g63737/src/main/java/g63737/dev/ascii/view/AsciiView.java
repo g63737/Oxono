@@ -22,11 +22,11 @@ public class AsciiView {
     }
 
     public static void main(String[] args) {
-        AsciiPaint paint = new AsciiPaint(new Drawing(10,10));
+        AsciiPaint paint = new AsciiPaint(new Drawing(30,30));
         AsciiView view = new AsciiView(paint);
-        paint.addSquare(1, 1, 3, 'j');
-        paint.addRectangle(2, 4, 5, 3, 'c');
-        paint.addCircle(3,6,5,'c');
+        //paint.addSquare(1, 1, 3, 'j');
+        //paint.addRectangle(2, 4, 5, 3, 'c');
+        //paint.addCircle(14,14,3,'c');
         view.display();
     }
 }
