@@ -39,19 +39,13 @@ public class Meteo extends Application{
 
         root.getChildren().addAll(textfield, datePicker, actionButton);
 
-        HttpClient client = new HttpClient();
+        OkHttpClient client = new OkHttpClient();
         Request request = new Request.Builder()
-                .url("https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FBerlin&start_date=2024-09-30&end_date=2024-09-30")
+                .url("https://nominatim.openstreetmap.org/search.php?q="+textfield+"&format=jsonv2")
                 .get()
                 .build();
 
         Response response = client.newCall(request).execute();
-
-
-
-
-
-
 
 
         //actionButton.setOnAction(e -> actionButton(
