@@ -82,7 +82,7 @@ public class Controller {
     public static boolean isValid(String commande) {
         String regex = "^(add (square|circle|rectangle) " +
                 "[-]?\\d+ [-]?\\d+ \\d+( \\d+)? [a-zA-Z]" +
-                "|show|list|quit|move \\d+ [-]?\\d+ [-]?\\d+|color \\d+ " +
+                "|show|list|q|move \\d+ [-]?\\d+ [-]?\\d+|color \\d+ " +
                 "[a-zA-Z]|delete \\d+)\s*$";
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(commande);
