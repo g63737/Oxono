@@ -23,6 +23,14 @@ public class Circle extends ColoredShape{
     public void move(double dx, double dy) {
         this.center.move(dx,dy);
     }
+
+    @Override
+    public String toString() {
+        return "Circle{" +
+                "radius=" + radius +
+                ", center=" + center +
+                '}';
+    }
 }
 
 

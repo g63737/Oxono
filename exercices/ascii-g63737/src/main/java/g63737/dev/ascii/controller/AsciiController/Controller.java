@@ -1,16 +1,19 @@
 package g63737.dev.ascii.controller.AsciiController;
 
 import g63737.dev.ascii.model.AsciiPaint;
+import g63737.dev.ascii.view.AsciiView;
 
 import javax.swing.text.View;
 import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Controller {
 
-    private View view;
+    private AsciiView view;
     private AsciiPaint asciiPaint;
 
-    public Controller(View view, AsciiPaint asciiPaint) {
+    public Controller(AsciiView view, AsciiPaint asciiPaint) {
         this.view = view;
         this.asciiPaint = asciiPaint;
     }
@@ -26,31 +29,63 @@ public class Controller {
 
             System.out.print("Entrer la commande : ");
             String commande = enter.nextLine();
-            String[] commandeTab = commande.split(" ");
-
-            if(commandeTab[0].equals("Circle")){
-                asciiPaint.addCircle(Double.parseDouble(commandeTab[1]),
-                        Double.parseDouble(commandeTab[2]),
-                        Double.parseDouble(commandeTab[3]),
-                        commandeTab[4].charAt(0));
+            Boolean valide = isValid(commande);
+            if (valide) {
+                String[] commandeTab = commande.split(" ");
+                if (commandeTab[0].equals("add")) {
+                    if (commandeTab[1].equals("circle")) {
+                        asciiPaint.addCircle(Double.parseDouble(commandeTab[2]),
+                                Double.parseDouble(commandeTab[3]),
+                                Double.parseDouble(commandeTab[4]),
+                                commandeTab[5].charAt(0));
+                    }
+                    if (commandeTab[1].equals("rectangle")) {
+                        asciiPaint.addRectangle(Double.parseDouble(commandeTab[2]),
+                                Double.parseDouble(commandeTab[3]),
+                                Double.parseDouble(commandeTab[4]),
+                                Double.parseDouble(commandeTab[5]),
+                                commandeTab[6].charAt(0));
+                    }
+                    if (commandeTab[1].equals("square")) {
+                        asciiPaint.addSquare(Double.parseDouble(commandeTab[2]),
+                                Double.parseDouble(commandeTab[3]),
+                                Double.parseDouble(commandeTab[4]),
+                                commandeTab[5].charAt(0));
+                    }
+                }
+                if (commandeTab[0].equals("show")) {
+                    view.display();
+                }
+                if (commandeTab[0].equals("list")) {
+                    asciiPaint.getList();
+                }
+                if (commandeTab[0].equals("move")) {
+                    asciiPaint.moveShape(Integer.parseInt(commandeTab[1]),
+                            Double.parseDouble(commandeTab[2]),
+                            Double.parseDouble(commandeTab[3]));
+                }
+                if (commandeTab[0].equals("color")) {
+                    asciiPaint.setColor(Integer.parseInt(commandeTab[1]),
+                            commandeTab[2].charAt(0));
+                }
+                if (commandeTab[0].equals("delete")) {
+                    asciiPaint.removeShape(Integer.parseInt(commandeTab[1]));
+                }
+                if (commandeTab[0].equals("q")) {
+                    game = false;
+                }
             }
-            if(commandeTab[0].equals("Rectangle")){
-                asciiPaint.addRectangle(Double.parseDouble(commandeTab[1]),
-                        Double.parseDouble(commandeTab[2]),
-                        Double.parseDouble(commandeTab[3]),
-                        Double.parseDouble(commandeTab[4]),
-                        commandeTab[5].charAt(0));
-            }
-            if(commandeTab[0].equals("Square")){
-                asciiPaint.addSquare(Double.parseDouble(commandeTab[1]),
-                        Double.parseDouble(commandeTab[2]),
-                        Double.parseDouble(commandeTab[3]),
-                        commandeTab[4].charAt(0));
-            }
-
 
         }
 
-
+    }
+    public static boolean isValid(String commande) {
+        String regex = "^(add (square|circle|rectangle) " +
+                "[-]?\\d+ [-]?\\d+ \\d+( \\d+)? [a-zA-Z]" +
+                "|show|list|quit|move \\d+ [-]?\\d+ [-]?\\d+|color \\d+ " +
+                "[a-zA-Z]|delete \\d+)\s*$";
+        Pattern pattern = Pattern.compile(regex);
+        Matcher matcher = pattern.matcher(commande);
+        return matcher.matches();
     }
 }

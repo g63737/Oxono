@@ -1,5 +1,7 @@
 package g63737.dev.ascii.model;
 
+import java.util.List;
+
 public class AsciiPaint {
 
     private Drawing drawing;
@@ -44,5 +46,9 @@ public class AsciiPaint {
         this.drawing.remove(index);
     }
 
-    
+    public void getList(){
+        for (int i = 0; i < drawing.getShapes().size(); i++) {
+            System.out.println(drawing.getShapes().get(i));
+        }
+    }
 }

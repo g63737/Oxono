@@ -35,4 +35,13 @@ public class Rectangle extends ColoredShape{
     public Point getUpperLeft() {
         return this.upperLeft;
     }
+
+    @Override
+    public String toString() {
+        return "Rectangle{" +
+                "width=" + width +
+                ", height=" + height +
+                ", upperLeft=" + upperLeft +
+                '}';
+    }
 }
