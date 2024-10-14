@@ -9,11 +9,10 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
-import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
-
-import java.net.http.HttpClient;
+import  java.net.http.HttpClient;
+import java.time.LocalDate;
 
 
 public class Meteo extends Application{
@@ -39,13 +38,12 @@ public class Meteo extends Application{
 
         root.getChildren().addAll(textfield, datePicker, actionButton);
 
-        OkHttpClient client = new OkHttpClient();
-        Request request = new Request.Builder()
-                .url("https://nominatim.openstreetmap.org/search.php?q="+textfield+"&format=jsonv2")
-                .get()
-                .build();
+        actionButton.setOnAction(e -> actionButton(
+            textfield.getText(),
+            datePicker.getValue()
+            ));
 
-        Response response = client.newCall(request).execute();
+
 
 
         //actionButton.setOnAction(e -> actionButton(
@@ -54,5 +52,16 @@ public class Meteo extends Application{
         Scene scene = new Scene(root,500,250);
         primaryStage.setScene(scene);
         primaryStage.show();
+    }
+
+    private void actionButton(String text, LocalDate value) {
+        String url = "https://nominatim.openstreetmap.org/search.php?q=" + city + "&format=jsonv2";
+        HttpClient client = HttpClient.newHttpClient();
+        Request request = new Request.Builder().url(url).get().build()
+                .url("https://nominatim.openstreetmap.org/search.php?q="+textfield+"&format=jsonv2")
+                .get()
+                .build();
+
+        Response response = client.newCall(request).execute();
     }
 }
