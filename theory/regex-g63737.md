@@ -20,3 +20,9 @@
 #### 5. les commandes de type move 11-5 3 (qui permet de bouger la forme numéro 12 de-5 sur l’axe des x et de 3 sur l’axe des y). Les deux derniers nombres peuvent donc être négatifs (pas le premier).
 
 ^[m][o][v][e]\s+[0-9]+s[-]
+
+## Question n°2
+
+Le *group zéro* contient :
+
+*???: 16-09-2024*
