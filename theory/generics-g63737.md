@@ -47,9 +47,66 @@ car le type de variable Number n'est pas compatible avec le type variable T car 
 ###  Voici un en-tête de méthode générique de la classe Collections :
 ### static <T> void copy(List<? super T> d, List<? extends T> s)
 ### Cette méthode est plus générale que la méthode :
+
+
+````public class App {````
+
+````    static <T> void copy(List<? super T> d, List<? extends T> s) {````
+
+````        d.addAll(s);````
+
+````    }````
+
+````    public static void main(String[] args) {````
+
+````        List<Number> d = new ArrayList<>();````
+
+````        List<Integer> s = new ArrayList<>();````
+
+````        s.add(1);````
+
+````        s.add(2);````
+
+````        s.add(3);````
+
+````        copy(d, s);````
+
+````        System.out.println(d);````
+
+````    }````
+
+````}`
+
 ### static <T> void copy2(List<T> d, List<T> s)
 ### Pour montrer cela, donnez un exemple d’appel de la méthode copy tel que le type e d est différent du type de s.
 
+
+
+````    public static void main(String[] args) {````
+
+````        List<Integer> s = new ArrayList<>();````
+
+````        Comparator<Integer> c = Comparator.naturalOrder();````
+
+````        s.add(19);````
+
+````        s.add(25);````
+
+````        s.add(3);````
+
+````        s.add(153);````
+
+````        s.add(-8);````
+
+````        System.out.println(s);````
+
+````        sort(s, c);````
+
+````        System.out.println(s);````
+
+````    }````
+
+````}````
 
 
 
