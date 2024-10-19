@@ -19,7 +19,6 @@ public class WeatherApi {
 
     static WeatherObject fetch(String adress, LocalDate date) {
 
-        List<Number> weatherList = new ArrayList<>();
         String cityUrl = "https://nominatim.openstreetmap.org/search.php?q=" + adress + "&format=jsonv2";
 
         try {
