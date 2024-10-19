@@ -1,4 +1,4 @@
-package g63737.dev.meteo;
+package g63737.meteo;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
