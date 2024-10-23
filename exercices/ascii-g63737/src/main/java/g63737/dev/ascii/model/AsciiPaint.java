@@ -12,6 +12,7 @@ public class AsciiPaint {
 
     public void addCircle(double centerX, double centerY, double radius, char color){
         this.drawing.add(new Circle(new Point(centerX,centerY),radius,color));
+
     }
 
     public void addRectangle(double upperLeftX, double upperLeftY, double width, double height, char color){
