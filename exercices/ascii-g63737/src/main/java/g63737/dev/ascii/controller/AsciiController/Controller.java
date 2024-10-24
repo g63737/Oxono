@@ -4,6 +4,8 @@ import g63737.dev.ascii.model.AsciiPaint;
 import g63737.dev.ascii.view.AsciiView;
 
 import javax.swing.text.View;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -12,6 +14,7 @@ public class Controller {
 
     private AsciiView view;
     private AsciiPaint asciiPaint;
+
 
     public Controller(AsciiView view, AsciiPaint asciiPaint) {
         this.view = view;
@@ -29,7 +32,7 @@ public class Controller {
 
             System.out.print("Entrer la commande : ");
             String commande = enter.nextLine();
-            Boolean valide = isValid(commande);
+            boolean valide = isValid(commande);
             if (valide) {
                 String[] commandeTab = commande.split(" ");
                 if (commandeTab[0].equals("add")) {
@@ -74,6 +77,21 @@ public class Controller {
                 if (commandeTab[0].equals("q")) {
                     game = false;
                 }
+                if (commandeTab[0].equals("undo")){
+                    asciiPaint.undo();
+                }
+                if(commandeTab[0].equals("redo")){
+                    asciiPaint.redo();
+                }
+                if (commandeTab[0].equals("group")){
+                    char color = commandeTab[commandeTab.length-1].charAt(0);
+                    List shapeIndex = new ArrayList<>();
+                    for (int i = 1; i < commandeTab.length - 1; i++) {
+                        shapeIndex.add(Integer.parseInt(commandeTab[i]));
+                    }
+                    this.asciiPaint.group(color, shapeIndex);
+                }
+                             
             }
 
         }
@@ -82,7 +100,7 @@ public class Controller {
     public static boolean isValid(String commande) {
         String regex = "^(add (square|circle|rectangle) " +
                 "[-]?\\d+ [-]?\\d+ \\d+( \\d+)? [a-zA-Z]" +
-                "|show|list|q|move \\d+ [-]?\\d+ [-]?\\d+|color \\d+ " +
+                "|show|list|group (\\d+ )*\\d+ [a-zA-Z]|q|undo|redo|move \\d+ [-]?\\d+ [-]?\\d+|color \\d+" +
                 "[a-zA-Z]|delete \\d+)\s*$";
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(commande);

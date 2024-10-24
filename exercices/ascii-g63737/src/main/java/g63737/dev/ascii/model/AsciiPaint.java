@@ -1,25 +1,41 @@
 package g63737.dev.ascii.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class AsciiPaint {
 
+    private CommandManager commandManager = new CommandManager();
+
+    private ChangeColorCommand changeColorCommand;
+
+    private DeleteCommand deleteCommand;
+
     private Drawing drawing;
+
+    private Group group;
 
     public AsciiPaint(Drawing drawing) {
         this.drawing = drawing;
     }
 
     public void addCircle(double centerX, double centerY, double radius, char color){
-        this.drawing.add(new Circle(new Point(centerX,centerY),radius,color));
+        Circle circle = new Circle(new Point(centerX,centerY),radius,color);
+        AddCommand addCommand= new AddCommand(this.drawing,circle);
+        this.commandManager.doIt(addCommand);
 
     }
 
     public void addRectangle(double upperLeftX, double upperLeftY, double width, double height, char color){
-        this.drawing.add(new Rectangle(width,height,new Point(upperLeftX,upperLeftY),color));
+        Rectangle rectangle = new Rectangle(width,height,new Point(upperLeftX,upperLeftY),color);
+        AddCommand addCommand = new AddCommand(this.drawing,rectangle);
+        this.commandManager.doIt(addCommand);
+
     }
     public void addSquare(double upperLeftX,double upperLeftY, double side , char color){
-        this.drawing.add(new Square(side,new Point(upperLeftX,upperLeftY),color));
+        Square square = new Square(side,new Point(upperLeftX,upperLeftY),color);
+        AddCommand addCommand = new AddCommand(this.drawing,square);
+        this.commandManager.doIt(addCommand);
     }
 
     public char getColorAt(double x , double y){
@@ -36,7 +52,8 @@ public class AsciiPaint {
     }
 
     public void setColor(int index, char color){
-        this.drawing.getShapeAt(index).setColor(color);
+        ChangeColorCommand changeColorCommand = new ChangeColorCommand(this.drawing,index,color);
+        this.commandManager.doIt(changeColorCommand);
     }
 
     public void moveShape(int index, double dx, double dy){
@@ -44,12 +61,29 @@ public class AsciiPaint {
     }
 
     public void removeShape(int index){
-        this.drawing.remove(index);
+        DeleteCommand deleteCommand = new DeleteCommand(this.drawing,index,this.drawing.getShapeAt(index));
+        this.commandManager.doIt(deleteCommand);
     }
 
     public void getList(){
         for (int i = 0; i < drawing.getShapes().size(); i++) {
             System.out.println(drawing.getShapes().get(i));
+        }
+    }
+
+    public void undo(){this.commandManager.undo();}
+    public void redo(){this.commandManager.redo();}
+    public void group(char color, List<Integer> shapeIndex){
+        Group group = new Group(color);
+        List<Shape> toRemove = new ArrayList<>();
+        for (int index : shapeIndex) {
+            Shape shape = this.drawing.getShapeAt(index);
+            group.addShape(shape);
+            toRemove.add(shape);
+        }
+        this.drawing.add(group);
+        for (Shape sh : toRemove) {
+            this.drawing.remove(sh);
         }
     }
 }

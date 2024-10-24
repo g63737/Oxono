@@ -14,22 +14,23 @@ public class ChangeColorCommand implements Command {
 
 
 
-    public ChangeColorCommand(Drawing drawing, int index, char newColor, char oldColor) {
+    public ChangeColorCommand(Drawing drawing, int index, char newColor) {
         this.drawing = drawing;
         this.index = index;
         this.newColor = newColor;
-        this.oldColor = oldColor;
     }
 
     @Override
     public void execute() {
-        char color = drawing.getShapeAt(index).getColor();
+        oldColor = drawing.getShapeAt(index).getColor();
+        this.drawing.getShapeAt(index).setColor(newColor);
 
 
     }
 
     @Override
     public void unexecute() {
+        this.drawing.getShapeAt(index).setColor(oldColor);
 
     }
 }
