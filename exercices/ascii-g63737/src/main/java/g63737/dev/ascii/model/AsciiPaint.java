@@ -71,8 +71,14 @@ public class AsciiPaint {
         }
     }
 
-    public void undo(){this.commandManager.undo();}
-    public void redo(){this.commandManager.redo();}
+    public void undo(){
+        this.commandManager.undo();
+    }
+
+    public void redo(){
+        this.commandManager.redo();
+    }
+
     public void group(char color, List<Integer> shapeIndex){
         Group group = new Group(color);
         List<Shape> toRemove = new ArrayList<>();
@@ -85,5 +91,13 @@ public class AsciiPaint {
         for (Shape sh : toRemove) {
             this.drawing.remove(sh);
         }
+    }
+
+    public void ungroup(Group group) {
+        List<Shape> shapesToAdd = group.getShapes();
+        for (Shape shape : shapesToAdd) {
+            this.drawing.add(shape);
+        }
+        this.drawing.remove(group);
     }
 }

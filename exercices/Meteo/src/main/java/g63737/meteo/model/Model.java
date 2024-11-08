@@ -7,10 +7,21 @@ public class Model {
     private LocalDate date;
     private WeatherObject datas;
 
-    public Model() {
+    public Model(String adress, LocalDate date, WeatherObject datas) {
+        this.adress = adress;
+        this.date = date;
+        this.datas = datas;
     }
 
-    public WeatherObject fetch(String adress,LocalDate date){
+    public void setAdress(String adress) {
+        this.adress = adress;
+    }
+
+    public void setDate(LocalDate date) {
+        this.date = date;
+    }
+
+    public WeatherObject fetch(String adress, LocalDate date){
         this.adress = adress;
         this.date = date;
 

@@ -85,7 +85,13 @@ public class WeatherApi {
 
             return new WeatherObject(adress, date, weather,min,max);
 
-        } catch (IOException | InterruptedException e) {
+        } catch (WeatherException e ) {
+            throw new RuntimeException(e);
+        } catch (JsonMappingException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
     }
