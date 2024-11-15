@@ -5,6 +5,7 @@ import java.util.List;
 
 public class Board {
 
+
     private Pawn[][] board;
 
     private Position x;
@@ -20,9 +21,9 @@ public class Board {
         this.board = new Pawn[BOARD_SIZE][BOARD_SIZE];
     }
 
-    public Pawn[][] getBoard() {
-        return board;
-    }
+    //public Pawn[][] getBoard() {
+        //return board;
+    //}
 
     public void setBoard(Pawn[][] board) {
         this.board = board;
@@ -282,5 +283,13 @@ public class Board {
             }
         }
         return cpt;
+    }
+
+    public boolean isInside(Position p){
+        int x = p.getX();
+        int y = p.getY();
+
+        return x < BOARD_SIZE && x >= 0 && y < BOARD_SIZE && y >= 0;
+
     }
 }
