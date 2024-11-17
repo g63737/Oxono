@@ -28,7 +28,7 @@ public class Images {
             case 0 -> CLEAR_SKY.getImage();
             case 1, 2, 3 -> PARTLY_CLOUDY.getImage();
             case 45, 48 -> FOG.getImage();
-            case 51, 52, 55 -> DRIZZLE.getImage();
+            case 51, 53,52, 55 -> DRIZZLE.getImage();
             case 56, 57 -> FREEZING_DRIZZLE.getImage();
             case 61, 63, 65 -> HEAVY_RAIN.getImage();
             case 66, 67 -> FREEZING_RAIN.getImage();

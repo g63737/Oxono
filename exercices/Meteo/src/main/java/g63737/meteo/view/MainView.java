@@ -1,7 +1,8 @@
 package g63737.meteo.view;
 
 import g63737.meteo.controller.Controller;
-import javafx.application.Application;
+import g63737.meteo.model.WeatherObject;
+import g63737.meteo.util.Observer;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -16,8 +17,7 @@ import javafx.stage.Stage;
 
 import java.time.LocalDate;
 
-public class MainView  {
-
+public class MainView implements Observer {
     private Controller controller;
     private WeatherView weatherView;
     private InputView inputView;
@@ -78,12 +78,24 @@ public class MainView  {
         this.controller = controller;
     }
 
-    // Met à jour la vue avec les données météo
-    public void updateWeatherView(String locality, double tempMin, double tempMax, int weatherCode) {
+    // Met à jour la vue avec les données météo (ancienne méthode avant l'observeur'
+    /*public void updateWeatherView(String locality, double tempMin, double tempMax, int weatherCode) {
         weatherView.setName(locality);
-        weatherView.setMin(tempMin);
-        weatherView.setMax(tempMax);
-        weatherView.setImage(weatherCode);
-    }
+        weatherView.setTempMin(tempMin);
+        weatherView.setTempMax(tempMax);
+        weatherView.setWeatherCode(weatherCode);
+    }*/
 
+    @Override
+    public void update(Object param) {
+        WeatherObject weatherObject = (WeatherObject)param;
+        weatherView.setName(weatherObject.locality());
+        weatherView.setTempMin(weatherObject.tempMin());
+        weatherView.setTempMax(weatherObject.tempMax());
+        weatherView.setWeatherCode(weatherObject.weatherCode());
+
+
+
+
+    }
 }

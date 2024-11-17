@@ -45,7 +45,7 @@ public class Board {
         this.o = o;
     }
 
-    public void setStartTotem() {
+    public void setStartTotem() { //normalement il faut le générer aléatoirement
         this.board[(BOARD_SIZE - 1) / 2][(BOARD_SIZE - 1) / 2] = new Totem(Symbol.O);
         this.board[((BOARD_SIZE - 1) / 2) + 1][((BOARD_SIZE - 1) / 2) + 1] = new Totem(Symbol.X);
         this.setO(new Position((BOARD_SIZE - 1) / 2, (BOARD_SIZE - 1) / 2));

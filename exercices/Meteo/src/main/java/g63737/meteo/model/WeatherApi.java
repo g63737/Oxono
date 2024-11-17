@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import g63737.meteo.util.Observable;
 
 import java.io.IOException;
 import java.net.URI;
@@ -85,13 +86,7 @@ public class WeatherApi {
 
             return new WeatherObject(adress, date, weather,min,max);
 
-        } catch (WeatherException e ) {
-            throw new RuntimeException(e);
-        } catch (JsonMappingException e) {
-            throw new RuntimeException(e);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        } catch (InterruptedException e) {
+        } catch (WeatherException | IOException | InterruptedException e ) {
             throw new RuntimeException(e);
         }
     }
