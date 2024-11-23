@@ -20,12 +20,25 @@ public class Position {
         this.x = x;
     }
 
+    public Position move(Directions d)
+    {
+        return new Position(x + d.getRow(), y + d.getCol());
+    }
+
     public int getY() {
         return y;
     }
 
     public void setY(int y) {
         this.y = y;
+    }
+
+    @Override
+    public String toString() {
+        return "Position{" +
+                "x=" + x +
+                ", y=" + y +
+                '}';
     }
 
     @Override

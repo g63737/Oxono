@@ -6,13 +6,44 @@ public class Game {
     private Board board;
     private Player playerBlack;
     private Player playerPink;
+    private Player player;
     private GameState gameState;
 
-    public Game(Board board, Player playerBlack, Player playerPink, GameState gameState) {
-        this.board = board;
-        this.playerBlack = playerBlack;
-        this.playerPink = playerPink;
-        this.gameState = gameState;
+    public Game() {
+        this.board = new Board();
+        this.playerBlack = new Player(8,8,Color.BLACK);
+        this.playerPink = new Player(8,8,Color.PINK);
+        this.player = playerPink;
+        //this.gameState = gameState;
+    }
+
+    private final String RESET = "\u001B[0m";
+    private final String PINK = "\u001B[35m";
+    private final String BLACK = "\u001B[30m";
+    private final String BLUE = "\u001B[34m";
+
+    public void display() {
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            for (int j = 0; j < BOARD_SIZE; j++) {
+                Pawn pawn = this.board.getPawnAt(new Position(i, j));
+                if (pawn == null) {
+                    System.out.print(". ");
+                } else if (pawn instanceof Token) {
+                    Color color = ((Token) pawn).getColor();
+                    if (color == Color.PINK) {
+                        System.out.print(PINK + pawn.getSymbol() + RESET + " ");
+                    }
+                    if (color == Color.BLACK) {
+                        System.out.print(BLACK + pawn.getSymbol() + RESET + " ");
+                    }
+
+                } else {
+                    System.out.print(BLUE + pawn.getSymbol() + RESET + " ");
+                }
+            }
+            System.out.println();
+        }
+
     }
 
     public boolean winRow(int row) {
@@ -91,16 +122,24 @@ public class Game {
             Token token = (Token) pawn;
             if(board.isValidInsert(token,position)){
                 board.insert(token,position);
+                switchPlayer();
                 return true;
             }
         }return false;
     }
-    public Player switchPlayer(Player player){
-        if(player.getColor() == Color.BLACK){
-            return playerPink;
+    public void switchPlayer(){
+        if(this.player == this.playerBlack){
+            this.player =  playerPink;
         }
         else{
-            return playerBlack;
+            this.player = playerBlack;
+        }
+    }
+
+    public Totem findTotem(String str){
+        if(str.equalsIgnoreCase("o")){
+
+
         }
     }
 }
