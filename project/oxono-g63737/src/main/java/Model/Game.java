@@ -6,23 +6,22 @@ public class Game {
     private Board board;
     private Player playerBlack;
     private Player playerPink;
-    private Player player;
+    private Player currentPlayer;
     private GameState gameState;
 
     public Game() {
         this.board = new Board();
-        this.playerBlack = new Player(8,8,Color.BLACK);
-        this.playerPink = new Player(8,8,Color.PINK);
-        this.player = playerPink;
+        this.playerBlack = new Player(8, 8, Color.BLACK);
+        this.playerPink = new Player(8, 8, Color.PINK);
+        this.currentPlayer = playerPink;
         //this.gameState = gameState;
     }
 
-    private final String RESET = "\u001B[0m";
-    private final String PINK = "\u001B[35m";
-    private final String BLACK = "\u001B[30m";
-    private final String BLUE = "\u001B[34m";
+    public int getSize() {
+        return BOARD_SIZE;
+    }
 
-    public void display() {
+    /*public void display() {
         for (int i = 0; i < BOARD_SIZE; i++) {
             for (int j = 0; j < BOARD_SIZE; j++) {
                 Pawn pawn = this.board.getPawnAt(new Position(i, j));
@@ -44,7 +43,7 @@ public class Game {
             System.out.println();
         }
 
-    }
+    }*/
 
     public boolean winRow(int row) {
         int count = 1; // initialiser le compteur
@@ -55,6 +54,7 @@ public class Game {
             count = updateCounter(count, currentPawn, previousPawn); // appelle la fonction utilitaire
 
             if (count == 4) { // condition de victoire
+                switchPlayer(); //afin d'éviter que le perdant gagne a la place du gagnat dans le insert, car après un insert, on switch de player
                 return true;
             }
         }
@@ -69,6 +69,7 @@ public class Game {
 
             count = updateCounter(count, currentPawn, previousPawn);
             if (count == 4) {
+                switchPlayer();
                 return true;
             }
         }
@@ -97,52 +98,75 @@ public class Game {
         }
     }
 
-    public boolean surrender(char quit) {
-     return quit == 'q';
-    }
+    /*public boolean surrender(char quit) {
+        return quit == 'q';
+    }*/
 
-    public boolean move(int row, int col) {
+    public boolean move(Totem totem, int row, int col) {
         Position position = new Position(row, col);
-        Pawn pawn = board.getPawnAt(position);
-        if (pawn instanceof Totem) {
-            Totem totem = (Totem) pawn;
-            if (board.isValidMove(totem, position)) {
-                board.move(totem, position);
-                return true;
-            }
+        if (board.isValidMove(totem, position)) {
+            board.move(totem, position);
+            return true;
         }
         return false;
     }
 
 
-    public boolean insert(int row, int col){
-        Position position = new Position(row,col);
-        Pawn pawn = board.getPawnAt(position);
-        if(pawn instanceof Token){
-            Token token = (Token) pawn;
-            if(board.isValidInsert(token,position)){
-                board.insert(token,position);
-                switchPlayer();
-                return true;
+    public boolean insert(Symbol symbol, int row, int col) {
+        Position position = new Position(row, col);
+        //Pawn pawn = board.getPawnAt(position);
+        //if (pawn instanceof Token) {
+        //    Token token = (Token) pawn;
+        Token token = new Token(symbol, this.currentPlayer.getColor());
+        if (board.isValidInsert(token, position)) {
+            board.insert(token, position);
+            this.decreaseToken(symbol);
+            switchPlayer();
+            return true;
+        }
+        //}
+        return false;
+    }
+
+    public void switchPlayer() {
+        if (this.currentPlayer == this.playerBlack) {
+            this.currentPlayer = playerPink;
+        } else {
+            this.currentPlayer = playerBlack;
+        }
+    }
+
+    public Player getPlayer() {
+        return this.currentPlayer;
+
+    }
+
+
+    public void decreaseToken(Symbol symbol) {
+        if (symbol == Symbol.X) {
+            currentPlayer.decreaseX(); // Appelle la méthode dans Player
+        } else if (symbol == Symbol.O) {
+            currentPlayer.decreaseO(); // Appelle la méthode dans Player
+        } else {
+            throw new IllegalArgumentException("Invalid symbol: " + symbol);
+        }
+    }
+
+    public Totem findTotem(String str) {
+        Symbol symbol = (str.equalsIgnoreCase("o")) ? Symbol.O : Symbol.X;
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            for (int j = 0; j < BOARD_SIZE; j++) {
+                Pawn pawn = board.getPawnAt(new Position(i, j));
+                if (pawn instanceof Totem && symbol == pawn.getSymbol()) {
+                    return (Totem) pawn;
+                }
             }
-        }return false;
-    }
-    public void switchPlayer(){
-        if(this.player == this.playerBlack){
-            this.player =  playerPink;
         }
-        else{
-            this.player = playerBlack;
-        }
-    }
-
-    public Totem findTotem(String str){
-        if(str.equalsIgnoreCase("o")){
-
-
-        }
+        throw new IllegalArgumentException("there is no Totem");
     }
 }
+
+
 
 
 
