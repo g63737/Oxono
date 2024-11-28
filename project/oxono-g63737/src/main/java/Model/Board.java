@@ -120,11 +120,19 @@ public class Board {
         directionTotem(totemRow,totemCol,Directions.DOWN,positionsValid);
         directionTotem(totemRow,totemCol,Directions.LEFT,positionsValid);
         directionTotem(totemRow,totemCol,Directions.RIGHT,positionsValid);
+        System.out.println("-".repeat(50));
+        System.out.println("POSITIONS  NORMALES");
+        System.out.println(positionsValid);
+        System.out.println("-".repeat(50));
         if(positionsValid.isEmpty()){
             directionTotemEnclaved(totemRow,totemCol,Directions.UP,positionsValid);
             directionTotemEnclaved(totemRow,totemCol,Directions.DOWN,positionsValid);
             directionTotemEnclaved(totemRow,totemCol,Directions.LEFT,positionsValid);
             directionTotemEnclaved(totemRow,totemCol,Directions.RIGHT,positionsValid);
+            System.out.println("-".repeat(50));
+            System.out.println("POSITIONS POUR QD c'est ENCLAVE");
+            System.out.println(positionsValid);
+            System.out.println("-".repeat(50));
         }if (positionsValid.isEmpty()) {
             for (int i = 0; i < board.length; i++) {
                 for (int j = 0; j < board.length; j++) {
@@ -140,7 +148,7 @@ public class Board {
     private void directionTotem(int totemRow, int totemCol, Directions d, List<Position> positions){
         Position position = new Position(totemRow,totemCol);
         if(isInside(position)){
-            while(isEmpty(position.move(d)) && isInside(position.move(d))){
+            while(isInside(position.move(d)) && isEmpty(position.move(d)) ){
                 position = position.move(d);
                 positions.add(position);
             }
@@ -150,10 +158,12 @@ public class Board {
     private void directionTotemEnclaved(int totemRow, int totemCol, Directions d, List<Position> positions){
         Position position = new Position(totemRow,totemCol);
         if(isInside(position)){
-            while(!isEmpty(position.move(d)) && isInside(position.move(d))){
+            while(isInside(position.move(d)) && !isEmpty(position.move(d))){
                 position = position.move(d);
+                System.out.println("boucle :" + position);
             }
-            if(isEmpty(position)) {
+            if(isInside(position.move(d)) && isEmpty(position.move(d))) {
+                System.out.println("position ajoutée: " + position);
                 positions.add(position.move(d)); //j'ajoute la position vide mis à jours
             }
         }
@@ -168,16 +178,16 @@ public class Board {
         int totemCol = (token.getSymbol() == Symbol.O) ? this.o.getY() : this.x.getY();
         Position positionTotem = new Position(totemRow,totemCol);
         List<Position> positionsValid = new ArrayList<>();
-        if(isEmpty(positionTotem.move(Directions.UP))){
+        if(isInside(positionTotem.move(Directions.UP)) && isEmpty(positionTotem.move(Directions.UP))){
             positionsValid.add(positionTotem.move(Directions.UP));
         }
-        if(isEmpty(positionTotem.move(Directions.DOWN))){
+        if(isInside(positionTotem.move(Directions.DOWN))&& isEmpty(positionTotem.move(Directions.DOWN))){
             positionsValid.add(positionTotem.move(Directions.DOWN));
         }
-        if(isEmpty(positionTotem.move(Directions.LEFT))){
+        if(isInside(positionTotem.move(Directions.LEFT))&& isEmpty(positionTotem.move(Directions.LEFT))){
             positionsValid.add(positionTotem.move(Directions.LEFT));
         }
-        if(isEmpty(positionTotem.move(Directions.RIGHT))){
+        if(isInside(positionTotem.move(Directions.RIGHT)) && isEmpty(positionTotem.move(Directions.RIGHT))){
             positionsValid.add(positionTotem.move(Directions.RIGHT));
         }
         if(positionsValid.isEmpty()){
@@ -194,12 +204,12 @@ public class Board {
     public boolean isFull() {
         for (int row = 0; row < BOARD_SIZE; row++) {
             for (int col = 0; col < BOARD_SIZE; col++) {
-                if (!this.isEmpty(new Position(row, col))) {
-                    return true;
+                if (this.isEmpty(new Position(row, col))) {
+                    return false;
                 }
             }
         }
-        return false;
+        return true;
     }
 
     public int freeCasesLeft() {

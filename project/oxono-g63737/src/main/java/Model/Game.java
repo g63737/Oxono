@@ -14,11 +14,27 @@ public class Game {
         this.playerBlack = new Player(8, 8, Color.BLACK);
         this.playerPink = new Player(8, 8, Color.PINK);
         this.currentPlayer = playerPink;
+        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(1, 0));
+        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(3, 0));
+        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(2, 1));
+        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(2, 5));
+        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(2, 3));
+        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(2, 4));
+        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(0, 2));
+        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(1, 2));
+        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(3, 2));
+        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(4, 2));
+        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(5, 2));
+
         //this.gameState = gameState;
     }
 
     public int getSize() {
         return BOARD_SIZE;
+    }
+
+    public Pawn getPawnAt(Position position) {
+        return this.board.getPawnAt(position);
     }
 
     /*public void display() {

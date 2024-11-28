@@ -33,7 +33,7 @@ public class CommandManager {
         if(!this.redoStack.empty()){
             Command command = this.redoStack.pop();
             command.execute();
-            this.redoStack.add(command);
+            this.undoStack.add(command);
         }
     }
 }
