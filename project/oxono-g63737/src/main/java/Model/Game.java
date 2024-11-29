@@ -8,24 +8,15 @@ public class Game {
     private Player playerPink;
     private Player currentPlayer;
     private GameState gameState;
+    private CommandManager commandManager;
+
 
     public Game() {
         this.board = new Board();
         this.playerBlack = new Player(8, 8, Color.BLACK);
         this.playerPink = new Player(8, 8, Color.PINK);
         this.currentPlayer = playerPink;
-        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(1, 0));
-        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(3, 0));
-        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(2, 1));
-        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(2, 5));
-        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(2, 3));
-        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(2, 4));
-        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(0, 2));
-        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(1, 2));
-        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(3, 2));
-        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(4, 2));
-        //this.board.insert(new Token(Symbol.O, Color.BLACK), new Position(5, 2));
-
+        this.commandManager = new CommandManager();
         //this.gameState = gameState;
     }
 
@@ -58,7 +49,6 @@ public class Game {
             }
             System.out.println();
         }
-
     }*/
 
     public boolean winRow(int row) {
@@ -121,11 +111,20 @@ public class Game {
     public boolean move(Totem totem, int row, int col) {
         Position position = new Position(row, col);
         if (board.isValidMove(totem, position)) {
-            board.move(totem, position);
-            return true;
+            if(totem.getSymbol() == Symbol.O) {
+                MoveCommand command = new MoveCommand(board, position, totem, board.getO().getX(),board.getO().getY());
+                commandManager.doIt(command);
+                return true;
+            }if(totem.getSymbol() == Symbol.X){
+                MoveCommand command = new MoveCommand(board,position,totem,board.getX().getX(),board.getX().getY());
+                commandManager.doIt(command);
+                return true;
+            }
         }
         return false;
     }
+
+
 
 
     public boolean insert(Symbol symbol, int row, int col) {
@@ -135,14 +134,17 @@ public class Game {
         //    Token token = (Token) pawn;
         Token token = new Token(symbol, this.currentPlayer.getColor());
         if (board.isValidInsert(token, position)) {
-            board.insert(token, position);
-            this.decreaseToken(symbol);
+            //board.insert(token, position);
+            //this.decreaseToken(symbol);
+            InsertCommand command = new InsertCommand(board, token, symbol, position, this.currentPlayer);
+            commandManager.doIt(command);
             switchPlayer();
             return true;
         }
         //}
         return false;
     }
+
 
     public void switchPlayer() {
         if (this.currentPlayer == this.playerBlack) {
@@ -158,7 +160,7 @@ public class Game {
     }
 
 
-    public void decreaseToken(Symbol symbol) {
+    /*public void decreaseToken(Symbol symbol) {
         if (symbol == Symbol.X) {
             currentPlayer.decreaseX(); // Appelle la méthode dans Player
         } else if (symbol == Symbol.O) {
@@ -166,7 +168,7 @@ public class Game {
         } else {
             throw new IllegalArgumentException("Invalid symbol: " + symbol);
         }
-    }
+    }*/
 
     public Totem findTotem(String str) {
         Symbol symbol = (str.equalsIgnoreCase("o")) ? Symbol.O : Symbol.X;
@@ -179,6 +181,14 @@ public class Game {
             }
         }
         throw new IllegalArgumentException("there is no Totem");
+    }
+
+    public void undo(){
+        this.commandManager.undo();
+    }
+
+    public void redo(){
+        this.commandManager.redo();
     }
 }
 

@@ -36,4 +36,12 @@ public class CommandManager {
             this.undoStack.add(command);
         }
     }
+
+    public boolean canUndo(){
+        return !undoStack.empty();
+    }
+
+    public boolean canRedo(){
+        return !redoStack.empty();
+    }
 }

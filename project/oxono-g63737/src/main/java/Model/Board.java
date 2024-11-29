@@ -172,6 +172,9 @@ public class Board {
     public void insert(Token token, Position p) {
         this.board[p.getX()][p.getY()] = token;
     }
+    public void remove(Position p){
+        board[p.getX()][p.getY()] = null;
+    }
 
     public boolean isValidInsert(Token token, Position p){
         int totemRow = (token.getSymbol() == Symbol.O) ? this.o.getX() : this.x.getX();

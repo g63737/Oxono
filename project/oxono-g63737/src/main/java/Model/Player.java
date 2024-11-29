@@ -37,7 +37,7 @@ public class Player {
         this.color = color;
     }
 
-    public int decreaseX(){
+    int decreaseX(){
         if(this.token_X < 0){
             throw new IllegalStateException("You don't have any X token left");
         }
@@ -45,11 +45,18 @@ public class Player {
         return this.token_X;
     }
 
-    public int decreaseO(){
+    int decreaseO(){
         if(this.token_O < 0){
             throw new IllegalStateException("You don't have any O token left");
         }
         this.token_O = this.token_O - 1;
         return this.token_O;
+    }
+
+    int increaseO(){
+        return ++token_O;
+    }
+    int increaseX(){
+        return ++token_X;
     }
 }
