@@ -13,8 +13,8 @@ public class Game {
 
     public Game() {
         this.board = new Board();
-        this.playerBlack = new Player(8, 8, Color.BLACK);
-        this.playerPink = new Player(8, 8, Color.PINK);
+        this.playerPink = new Player(8, 8, Color.PINK, null);
+        this.playerBlack = new Player(8, 8, Color.BLACK, new RandomStrategy());
         this.currentPlayer = playerPink;
         this.commandManager = new CommandManager();
         //this.gameState = gameState;
@@ -159,6 +159,14 @@ public class Game {
 
     }
 
+    public void computerPlayer(){
+        Totem totem = currentPlayer.randomTotem(board);
+        Position movePos = currentPlayer.moveTotem(board,totem);
+        this.move(totem, movePos.getX(), movePos.getY());
+        Position insertPos = currentPlayer.insertToken(board, totem.getSymbol());
+        this.insert(totem.getSymbol(),insertPos.getX(),insertPos.getY());
+    }
+
 
     /*public void decreaseToken(Symbol symbol) {
         if (symbol == Symbol.X) {
@@ -171,24 +179,44 @@ public class Game {
     }*/
 
     public Totem findTotem(String str) {
-        Symbol symbol = (str.equalsIgnoreCase("o")) ? Symbol.O : Symbol.X;
-        for (int i = 0; i < BOARD_SIZE; i++) {
-            for (int j = 0; j < BOARD_SIZE; j++) {
-                Pawn pawn = board.getPawnAt(new Position(i, j));
-                if (pawn instanceof Totem && symbol == pawn.getSymbol()) {
-                    return (Totem) pawn;
-                }
-            }
+        return this.board.findTotem(str);
+    }
+
+    public boolean undoMoveTotem(){
+        if(commandManager.canUndo()){
+            commandManager.undo();
+            commandManager.undo();
+            commandManager.undo();
+            commandManager.undo();
+            return true;
         }
-        throw new IllegalArgumentException("there is no Totem");
+        return false;
     }
 
-    public void undo(){
-        this.commandManager.undo();
+    public boolean undoInsertToken(){
+        if(commandManager.canUndo()){
+            commandManager.undo();
+            return true;
+        }
+        return false;
     }
 
-    public void redo(){
-        this.commandManager.redo();
+    public boolean redoMoveTotem(){
+        if(commandManager.canRedo()){
+            commandManager.redo();
+            return true;
+        }
+        return false;
+    }
+
+    public boolean redoInsertToken(){
+        if(commandManager.canRedo()){
+            commandManager.redo();
+            commandManager.redo();
+            commandManager.redo();
+            return true;
+        }
+        return false;
     }
 }
 

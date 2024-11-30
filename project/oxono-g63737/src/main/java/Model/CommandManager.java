@@ -44,4 +44,5 @@ public class CommandManager {
     public boolean canRedo(){
         return !redoStack.empty();
     }
+
 }

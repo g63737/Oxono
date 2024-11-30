@@ -1,5 +1,9 @@
 package Model;
 
+import Util.Strategy;
+
+import java.util.List;
+
 public class Player {
 
     private int token_O;
@@ -7,34 +11,44 @@ public class Player {
 
     private Color color;
 
-    public Player(int token_O, int token_X, Color color) {
+    private Strategy strategy;
+
+    public Player(int token_O, int token_X, Color color, Strategy strategy) {
         this.token_O = token_O;
         this.token_X = token_X;
         this.color = color;
+        this.strategy = strategy;
     }
 
     public int getToken_O() {
         return token_O;
     }
 
-    public void setToken_O(int token_O) {
-        this.token_O = token_O;
-    }
-
     public int getToken_X() {
         return token_X;
     }
-
-    public void setToken_X(int token_X) {
-        this.token_X = token_X;
-    }
-
     public Color getColor() {
         return color;
     }
 
-    public void setColor(Color color) {
-        this.color = color;
+    public Strategy getStrategy() {
+        return strategy;
+    }
+
+    public void setStrategy(Strategy strategy) {
+        this.strategy = strategy;
+    }
+
+    public Position moveTotem(Board board, Totem totem) {
+        return strategy.moveTotem(board, totem);
+    }
+
+    public Position insertToken(Board board, Symbol symbol) {
+        return strategy.insertToken(board, symbol);
+    }
+
+    public Totem randomTotem(Board board){
+        return strategy.randomTotem(board);
     }
 
     int decreaseX(){
@@ -58,5 +72,12 @@ public class Player {
     }
     int increaseX(){
         return ++token_X;
+    }
+
+    @Override
+    public String toString() {
+        return "Player{" +
+                ", color=" + color +
+                '}';
     }
 }

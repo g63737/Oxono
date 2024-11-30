@@ -1,6 +1,8 @@
 package Model;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 public class Board {
@@ -42,7 +44,7 @@ public class Board {
         this.o = o;
     }
 
-    public void setStartTotem() { //normalement il faut le générer aléatoirement
+    public void setStartTotem() {
         this.board[(BOARD_SIZE - 1) / 2][(BOARD_SIZE - 1) / 2] = new Totem(Symbol.O);
         this.board[((BOARD_SIZE - 1) / 2) + 1][((BOARD_SIZE - 1) / 2) + 1] = new Totem(Symbol.X);
         this.setO(new Position((BOARD_SIZE - 1) / 2, (BOARD_SIZE - 1) / 2));
@@ -113,26 +115,17 @@ public class Board {
 
     public boolean isValidMove(Totem totem, Position p) {
         Position totemPosition = getTotemPosition(totem);
-        int totemRow = totemPosition.getX();
-        int totemCol = totemPosition.getY();
+        int totemRow = totemPosition.getX(),totemCol = totemPosition.getY();
         List<Position> positionsValid = new ArrayList<>();
         directionTotem(totemRow,totemCol,Directions.UP,positionsValid);
         directionTotem(totemRow,totemCol,Directions.DOWN,positionsValid);
         directionTotem(totemRow,totemCol,Directions.LEFT,positionsValid);
         directionTotem(totemRow,totemCol,Directions.RIGHT,positionsValid);
-        System.out.println("-".repeat(50));
-        System.out.println("POSITIONS  NORMALES");
-        System.out.println(positionsValid);
-        System.out.println("-".repeat(50));
         if(positionsValid.isEmpty()){
             directionTotemEnclaved(totemRow,totemCol,Directions.UP,positionsValid);
             directionTotemEnclaved(totemRow,totemCol,Directions.DOWN,positionsValid);
             directionTotemEnclaved(totemRow,totemCol,Directions.LEFT,positionsValid);
             directionTotemEnclaved(totemRow,totemCol,Directions.RIGHT,positionsValid);
-            System.out.println("-".repeat(50));
-            System.out.println("POSITIONS POUR QD c'est ENCLAVE");
-            System.out.println(positionsValid);
-            System.out.println("-".repeat(50));
         }if (positionsValid.isEmpty()) {
             for (int i = 0; i < board.length; i++) {
                 for (int j = 0; j < board.length; j++) {
@@ -143,6 +136,44 @@ public class Board {
             }
         }
         return positionsValid.contains(p);
+    }
+
+    public List<Position> getValidMoves(Totem totem) {
+        Position totemPosition = getTotemPosition(totem);
+        int totemRow = totemPosition.getX(),totemCol = totemPosition.getY();
+        List<Position> positionsValid = new ArrayList<>();
+        directionTotem(totemRow,totemCol,Directions.UP,positionsValid);
+        directionTotem(totemRow,totemCol,Directions.DOWN,positionsValid);
+        directionTotem(totemRow,totemCol,Directions.LEFT,positionsValid);
+        directionTotem(totemRow,totemCol,Directions.RIGHT,positionsValid);
+        if(positionsValid.isEmpty()){
+            directionTotemEnclaved(totemRow,totemCol,Directions.UP,positionsValid);
+            directionTotemEnclaved(totemRow,totemCol,Directions.DOWN,positionsValid);
+            directionTotemEnclaved(totemRow,totemCol,Directions.LEFT,positionsValid);
+            directionTotemEnclaved(totemRow,totemCol,Directions.RIGHT,positionsValid);
+        }if (positionsValid.isEmpty()) {
+            for (int i = 0; i < board.length; i++) {
+                for (int j = 0; j < board.length; j++) {
+                    if (isEmpty(new Position(i, j))) {
+                        positionsValid.add(new Position(i, j));
+                    }
+                }
+            }
+        }
+        return Collections.unmodifiableList(positionsValid);
+    }
+
+    public Totem findTotem(String str) {
+        Symbol symbol = (str.equalsIgnoreCase("o")) ? Symbol.O : Symbol.X;
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            for (int j = 0; j < BOARD_SIZE; j++) {
+                Pawn pawn = this.getPawnAt(new Position(i, j));
+                if (pawn instanceof Totem && symbol == pawn.getSymbol()) {
+                    return (Totem) pawn;
+                }
+            }
+        }
+        throw new IllegalArgumentException("there is no Totem");
     }
 
     private void directionTotem(int totemRow, int totemCol, Directions d, List<Position> positions){
@@ -204,6 +235,36 @@ public class Board {
         }
         return positionsValid.contains(p);
     }
+
+    public List<Position> getValidInserts(Symbol symbol){
+        int totemRow = (symbol == Symbol.O) ? this.o.getX() : this.x.getX();
+        int totemCol = (symbol == Symbol.O) ? this.o.getY() : this.x.getY();
+        Position positionTotem = new Position(totemRow,totemCol);
+        List<Position> positionsValid = new ArrayList<>();
+        if(isInside(positionTotem.move(Directions.UP)) && isEmpty(positionTotem.move(Directions.UP))){
+            positionsValid.add(positionTotem.move(Directions.UP));
+        }
+        if(isInside(positionTotem.move(Directions.DOWN))&& isEmpty(positionTotem.move(Directions.DOWN))){
+            positionsValid.add(positionTotem.move(Directions.DOWN));
+        }
+        if(isInside(positionTotem.move(Directions.LEFT))&& isEmpty(positionTotem.move(Directions.LEFT))){
+            positionsValid.add(positionTotem.move(Directions.LEFT));
+        }
+        if(isInside(positionTotem.move(Directions.RIGHT)) && isEmpty(positionTotem.move(Directions.RIGHT))){
+            positionsValid.add(positionTotem.move(Directions.RIGHT));
+        }
+        if(positionsValid.isEmpty()){
+            for (int i = 0; i < board.length; i++) {
+                for (int j = 0; j < board.length; j++) {
+                    if (isEmpty(new Position(i, j))) {
+                        positionsValid.add(new Position(i, j));
+                    }
+                }
+            }
+        }
+        return Collections.unmodifiableList(positionsValid);
+    }
+
     public boolean isFull() {
         for (int row = 0; row < BOARD_SIZE; row++) {
             for (int col = 0; col < BOARD_SIZE; col++) {
