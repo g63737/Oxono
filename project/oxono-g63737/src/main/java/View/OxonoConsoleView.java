@@ -4,7 +4,7 @@ import Model.*;
 
 import static Model.Board.BOARD_SIZE;
 
-public class OxonoView {
+public class OxonoConsoleView {
 
     private Game game;
 
@@ -13,7 +13,7 @@ public class OxonoView {
     private final String BLACK = "\u001B[30m";
     private final String BLUE = "\u001B[34m";
 
-    public OxonoView(Game game) {
+    public OxonoConsoleView(Game game) {
         this.game = game;
     }
     public void display() {

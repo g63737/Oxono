@@ -88,14 +88,10 @@ public class MainView implements Observer {
 
     @Override
     public void update(Object param) {
-        WeatherObject weatherObject = (WeatherObject)param;
+        WeatherObject weatherObject = (WeatherObject) param;
         weatherView.setName(weatherObject.locality());
         weatherView.setTempMin(weatherObject.tempMin());
         weatherView.setTempMax(weatherObject.tempMax());
         weatherView.setWeatherCode(weatherObject.weatherCode());
-
-
-
-
     }
 }
