@@ -1,13 +1,21 @@
 package Model;
 
+import Util.Observable;
+import Util.Observer;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import static Model.Board.BOARD_SIZE;
 
-public class Game {
+public class Game implements Observable {
     private Board board;
     private Player playerBlack;
     private Player playerPink;
     private Player currentPlayer;
     private GameState gameState;
+
+    private List<Observer> observerList;
     private CommandManager commandManager;
 
 
@@ -17,6 +25,7 @@ public class Game {
         this.playerBlack = new Player(8, 8, Color.BLACK, new RandomStrategy());
         this.currentPlayer = playerPink;
         this.commandManager = new CommandManager();
+        this.observerList = new ArrayList<>();
         //this.gameState = gameState;
     }
 
@@ -209,8 +218,8 @@ public class Game {
         return false;
     }
 
-    public boolean redoInsertToken(){
-        if(commandManager.canRedo()){
+    public boolean redoInsertToken() {
+        if (commandManager.canRedo()) {
             commandManager.redo();
             commandManager.redo();
             commandManager.redo();
@@ -218,6 +227,26 @@ public class Game {
         }
         return false;
     }
+    public void notifyObservers() {
+        for(Observer o : this.observerList){
+            o.update(this);
+        }
+    }
+
+    @Override
+    public void registered(Observer o) {
+        if(!observerList.contains(o)){
+            observerList.add(o);
+        }
+    }
+
+    @Override
+    public void unregistered(Observer o) {
+        if(observerList.contains(o)){
+            observerList.remove(o);
+        }
+    }
+
 }
 
 

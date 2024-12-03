@@ -1,20 +1,18 @@
 package Controller;
 
-import Model.Board;
 import Model.Color;
 import Model.Game;
-import Model.Symbol;
-import View.OxonoView;
+import View.OxonoConsoleView;
 
 import java.util.Scanner;
 
 public class Controller {
-    private OxonoView view;
+    private OxonoConsoleView view;
     private Game game;
 
     private static Scanner scanner;
 
-    public Controller(OxonoView view, Game game) {
+    public Controller(OxonoConsoleView view, Game game) {
         this.view = view;
         this.game = game;
     }
