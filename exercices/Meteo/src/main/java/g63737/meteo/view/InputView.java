@@ -26,5 +26,4 @@ public class InputView extends HBox {
         return date;
     }
 
-
 }

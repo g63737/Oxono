@@ -22,5 +22,4 @@ public class Main extends Application {
         Controller controller = new Controller(model, mainView, consolWeatherView);
         mainView.setController(controller);
     }
-
 }
