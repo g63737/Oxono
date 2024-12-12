@@ -1,14 +1,13 @@
 package g63737.dev3.oxono.Controller;
 
 import g63737.dev3.oxono.Model.Game;
-import g63737.dev3.oxono.Util.Observable;
-import g63737.dev3.oxono.View.MainView;
+import g63737.dev3.oxono.View.GameView;
 
 public class ControllerFx {
     private Game game;
-    private MainView view;
+    private GameView view;
 
-    public ControllerFx(Game game, MainView view) {
+    public ControllerFx(Game game, GameView view) {
         this.game = game;
         this.view = view;
         this.game.registered(view);

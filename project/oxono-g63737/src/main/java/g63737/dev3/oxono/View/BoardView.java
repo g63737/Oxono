@@ -7,18 +7,18 @@ import javafx.scene.layout.GridPane;
 import g63737.dev3.oxono.Model.Game;
 
 public class BoardView extends GridPane {
-    private Game game;
     private CellView[][] cells;
+    private int size;
 
-    public BoardView(Game game) {
-        this.game = game;
-        this.cells = new CellView[game.getSize()][game.getSize()];
+    public BoardView(int size) {
+        this.size = size;
+        this.cells = new CellView[size][size];
         initializeBoard();
     }
 
     private void initializeBoard() {
-        for (int row = 0; row < game.getSize(); row++) {
-            for (int col = 0; col < game.getSize(); col++) {
+        for (int row = 0; row < size; row++) {
+            for (int col = 0; col < size; col++) {
                 CellView cell = new CellView(row, col);
                 cells[row][col] = cell;
                 this.add(cell, col, row);
@@ -26,34 +26,20 @@ public class BoardView extends GridPane {
         }
     }
 
-    // Initialise les totems
-   /* private void initializeTotems() {
-        Totem totemO = game.findTotem("O");
-        Totem totemX = game.findTotem("X");
 
-        // Mettre à jour les cellules avec les totems existants
-        updateCellView(totemO, findTotemPosition(totemO));
-        updateCellView(totemX, findTotemPosition(totemX));
-    }*/
-    // Trouve la position d'un totem sur le plateau
-    private Position findTotemPosition(Totem totem) {
-        for (int row = 0; row < game.getSize(); row++) {
-            for (int col = 0; col < game.getSize(); col++) {
-                if (game.getPawnAt(new Position(row, col)) == totem) {
-                    return new Position(row, col);
-                }
+    public void updateView(Game game) {
+        for (int i = 0; i < game.getSize(); i++) {
+            for (int j = 0; j < game.getSize(); j++) {
+                this.cells[i][j].update(game.getPawnAt(new Position(i, j)));
             }
         }
-        return null; // Si non trouvé
-    }
-    // Met à jour la vue de la cellule en fonction de l'objet (Totem ou Token)
-    private void updateCellView(Pawn pawn, Position position) {
-        if (position != null && pawn != null) {
-            CellView cell = cells[position.getX()][position.getY()];
-            cell.update(pawn);
-        }
     }
 
-    public void updateView() {
+    int getSize() {
+        return size;
+    }
+
+    CellView getCellAt(int row, int col) {
+        return this.cells[row][col];
     }
 }

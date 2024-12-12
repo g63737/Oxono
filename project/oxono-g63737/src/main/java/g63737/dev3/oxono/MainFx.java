@@ -6,7 +6,7 @@ import g63737.dev3.oxono.Model.Position;
 import g63737.dev3.oxono.View.BoardView;
 import g63737.dev3.oxono.View.ButtonView;
 import g63737.dev3.oxono.View.CellView;
-import g63737.dev3.oxono.View.MainView;
+import g63737.dev3.oxono.View.GameView;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
@@ -25,7 +25,7 @@ public class MainFx extends Application {
         Game game = new Game();
 
         // Création des vues
-        BoardView boardView = new BoardView(game);
+        //BoardView boardView = new BoardView(game.getSize());
 
         // Création des boutons avec gestionnaires intégrés
         Button undoButton = new Button("Undo");
@@ -35,7 +35,7 @@ public class MainFx extends Application {
 
         // Mise en place du layout principal
         BorderPane root = new BorderPane();
-        root.setCenter(boardView);       // Plateau au centre
+        //root.setCenter(boardView);       // Plateau au centre
         root.setBottom(buttonView);      // Boutons en bas
         // Messages en haut
 
@@ -50,7 +50,7 @@ public class MainFx extends Application {
             boardView.updateView();
             messageView.updateMessage(game.getLastAction());
         });*/
-        boardView.setOnMouseClicked(event -> {
+        /*boardView.setOnMouseClicked(event -> {
             // Récupère la cellule cliquée
             CellView clickedCell = (CellView) event.getTarget();
             Position position = clickedCell.getPosition();
@@ -59,9 +59,9 @@ public class MainFx extends Application {
 
 
             // Met à jour le plateau après l'action
-            boardView.updateView();
-        });
-        ControllerFx controllerFx = new ControllerFx(game, new MainView(stage, game));
+            boardView.updateView(game);
+        });*/
+        ControllerFx controllerFx = new ControllerFx(game, new GameView(stage, game, game.getSize()));
         controllerFx.start();
     }
 }
