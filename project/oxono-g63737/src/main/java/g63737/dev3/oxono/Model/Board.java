@@ -100,15 +100,17 @@ public class Board {
     public void move(Totem totem, Position p) {
         Symbol totemSymbol = totem.getSymbol();
         if (totemSymbol == Symbol.O) {
-            this.board[p.getX()][p.getY()] = totem;
+            //this.board[p.getX()][p.getY()] = totem;
             this.board[this.o.getX()][this.o.getY()] = null;
             this.o.setX(p.getX());
             this.o.setY(p.getY());
+            this.board[this.o.getX()][this.o.getY()] = totem;
         } else if (totemSymbol == Symbol.X) {
-            this.board[p.getX()][p.getY()] = totem;
+            //this.board[p.getX()][p.getY()] = totem;
             this.board[this.x.getX()][this.x.getY()] = null;
             this.x.setX(p.getX());
             this.x.setY(p.getY());
+            this.board[this.o.getX()][this.o.getY()] = totem;
         }
     }
 

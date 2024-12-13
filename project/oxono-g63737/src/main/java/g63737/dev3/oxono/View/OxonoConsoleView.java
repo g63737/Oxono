@@ -10,7 +10,7 @@ public class OxonoConsoleView {
 
     private final String RESET = "\u001B[0m";
     private final String PINK = "\u001B[35m";
-    private final String BLACK = "\u001B[30m";
+    private final String BLACK = "\u001B[37m";
     private final String BLUE = "\u001B[34m";
 
     public OxonoConsoleView(Game game) {

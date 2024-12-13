@@ -9,13 +9,12 @@ public class Player {
 
     private Color color;
 
-    private Strategy strategy;
+    //private Strategy strategy;
 
-    public Player(int token_O, int token_X, Color color, Strategy strategy) {
+    public Player(int token_O, int token_X, Color color) {
         this.token_O = token_O;
         this.token_X = token_X;
         this.color = color;
-        this.strategy = strategy;
     }
 
     public int getToken_O() {
@@ -29,7 +28,7 @@ public class Player {
         return color;
     }
 
-    public Strategy getStrategy() {
+    /*public Strategy getStrategy() {
         return strategy;
     }
 
@@ -47,7 +46,7 @@ public class Player {
 
     public Totem randomTotem(Board board){
         return strategy.randomTotem(board);
-    }
+    }*/
 
     int decreaseX(){
         if(this.token_X < 0){

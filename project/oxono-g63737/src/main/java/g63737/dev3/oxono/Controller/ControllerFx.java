@@ -5,12 +5,16 @@ import g63737.dev3.oxono.View.GameView;
 
 public class ControllerFx {
     private Game game;
-    private GameView view;
+    private GameView gameView;
 
-    public ControllerFx(Game game, GameView view) {
+    public ControllerFx(Game game, GameView gameView) {
         this.game = game;
-        this.view = view;
-        this.game.registered(view);
+        this.gameView = gameView;
+        this.game.registered(gameView);
+    }
+
+    public void startGame(){
+
     }
 
     public void start() {

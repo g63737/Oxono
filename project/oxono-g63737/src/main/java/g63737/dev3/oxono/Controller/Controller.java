@@ -1,6 +1,7 @@
 package g63737.dev3.oxono.Controller;
 
 import g63737.dev3.oxono.Model.Color;
+import g63737.dev3.oxono.Model.ComputerPlayer;
 import g63737.dev3.oxono.Model.Game;
 import g63737.dev3.oxono.View.OxonoConsoleView;
 
@@ -26,8 +27,8 @@ public class Controller {
             view.display();
             // Afficher le joueur actuel
             System.out.println("C'est au tour de : " + game.getPlayer().getColor());
-            if (game.getPlayer().getStrategy() != null) {
-                this.game.computerPlayer();
+            if (game.getPlayer() instanceof ComputerPlayer computer && computer.getStrategy() != null) {
+                this.game.computerTurn();
                 System.out.println("L'ordinateur a joué !");
                 System.out.println("Tokens restants - X : " + game.getPlayer().getToken_X() + ", O : " + game.getPlayer().getToken_O());
             } else {

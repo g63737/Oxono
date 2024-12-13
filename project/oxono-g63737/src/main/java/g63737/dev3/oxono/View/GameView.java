@@ -1,5 +1,4 @@
 package g63737.dev3.oxono.View;
-
 import g63737.dev3.oxono.Model.Game;
 import g63737.dev3.oxono.Model.GameState;
 import g63737.dev3.oxono.Util.Observer;
@@ -14,8 +13,6 @@ public class GameView extends HBox implements Observer {
     private Game game;
     private BoardView boardView;
     private ButtonView buttonView;
-
-   // private CellView cellView;
 
     public GameView(Stage primaryStage, Game game, int size) {
         this.game = game;
@@ -53,6 +50,10 @@ public class GameView extends HBox implements Observer {
         } else if (state == GameState.Insert) {
             this.game.undoInsertToken();
         }
+    }
+
+    public CellView getCellAt(int row, int col) {
+        return this.boardView.getCellAt(row, col);
     }
 
     @Override

@@ -10,7 +10,7 @@ import static g63737.dev3.oxono.Model.Board.BOARD_SIZE;
 
 public class Game implements Observable {
     private Board board;
-    private Player playerBlack;
+    private ComputerPlayer playerBlack;
     private Player playerPink;
     private Player currentPlayer;
     private GameState gameState;
@@ -21,12 +21,12 @@ public class Game implements Observable {
 
     public Game() {
         this.board = new Board();
-        this.playerPink = new Player(8, 8, Color.PINK, null);
-        this.playerBlack = new Player(8, 8, Color.BLACK, new RandomStrategy());
+        this.playerPink = new Player(8, 8, Color.PINK);
+        this.playerBlack = new ComputerPlayer(8, 8, Color.BLACK, new RandomStrategy());
         this.currentPlayer = playerPink;
         this.commandManager = new CommandManager();
         this.observerList = new ArrayList<>();
-        //this.gameState = gameState;
+        this.gameState = GameState.Move;
     }
 
     public GameState getGameState() {
@@ -100,16 +100,22 @@ public class Game implements Observable {
     }*/
 
     public boolean move(Totem totem, int row, int col) {
-        Position position = new Position(row, col);
-        if (board.isValidMove(totem, position)) {
-            if(totem.getSymbol() == Symbol.O) {
-                MoveCommand command = new MoveCommand(board, position, totem, board.getO().getX(),board.getO().getY());
-                commandManager.doIt(command);
-                return true;
-            }if(totem.getSymbol() == Symbol.X){
-                MoveCommand command = new MoveCommand(board,position,totem,board.getX().getX(),board.getX().getY());
-                commandManager.doIt(command);
-                return true;
+        if(gameState == GameState.Move){
+            Position position = new Position(row, col);
+            if (board.isValidMove(totem, position)) {
+                if(totem.getSymbol() == Symbol.O) {
+                    board.move(totem,position);
+                    MoveCommand command = new MoveCommand(board, position, totem, board.getO().getX(),board.getO().getY());
+                    commandManager.doIt(command);
+                    this.gameState = GameState.Insert;
+                    return true;
+                }if(totem.getSymbol() == Symbol.X){
+                    board.move(totem,position);
+                    MoveCommand command = new MoveCommand(board,position,totem,board.getX().getX(),board.getX().getY());
+                    commandManager.doIt(command);
+                    this.gameState = GameState.Insert;
+                    return true;
+                }
             }
         }
         return false;
@@ -119,44 +125,52 @@ public class Game implements Observable {
 
 
     public boolean insert(Symbol symbol, int row, int col) {
-        Position position = new Position(row, col);
-        //Pawn pawn = board.getPawnAt(position);
-        //if (pawn instanceof Token) {
-        //    Token token = (Token) pawn;
-        Token token = new Token(symbol, this.currentPlayer.getColor());
-        if (board.isValidInsert(token, position)) {
-            //board.insert(token, position);
-            //this.decreaseToken(symbol);
-            InsertCommand command = new InsertCommand(board, token, symbol, position, this.currentPlayer);
-            commandManager.doIt(command);
-            switchPlayer();
-            return true;
+        if(gameState == GameState.Insert){
+            Position position = new Position(row, col);
+            Token token = new Token(symbol, this.currentPlayer.getColor());
+            if (board.isValidInsert(token, position)) {
+                board.insert(token, position);
+                InsertCommand command = new InsertCommand(board, token, symbol, position, this.currentPlayer);
+                commandManager.doIt(command);
+                switchPlayer();
+                this.gameState = GameState.Move;
+                return true;
+            }
         }
-        //}
         return false;
     }
-
-
-    public void switchPlayer() {
-        if (this.currentPlayer == this.playerBlack) {
+    private void switchPlayer() {
+        if (this.currentPlayer == playerBlack) {
             this.currentPlayer = playerPink;
         } else {
             this.currentPlayer = playerBlack;
         }
     }
 
+   public boolean computerTurn(){
+        if(this.currentPlayer == playerBlack){
+            Totem totem = this.playerBlack.randomTotem(this.board);
+            Position posTotem = playerBlack.posTotem(this.board,totem);
+            this.move(totem, posTotem.getX(), posTotem.getY());
+            Position posToken = playerBlack.posToken(board, totem.getSymbol());
+            this.insert(totem.getSymbol(), posToken.getX(), posToken.getY());
+            return true;
+        }
+        return false;
+   }
+
     public Player getPlayer() {
         return this.currentPlayer;
 
     }
 
-    public void computerPlayer(){
+    /*public void computerPlayer(){
         Totem totem = currentPlayer.randomTotem(board);
         Position movePos = currentPlayer.moveTotem(board,totem);
         this.move(totem, movePos.getX(), movePos.getY());
         Position insertPos = currentPlayer.insertToken(board, totem.getSymbol());
         this.insert(totem.getSymbol(),insertPos.getX(),insertPos.getY());
-    }
+    }*/
 
 
     /*public void decreaseToken(Symbol symbol) {

@@ -14,6 +14,10 @@ public class CellView extends StackPane {
     private Text symbol;
 
     public CellView(int row, int col) {
+        StringBuilder style = new StringBuilder();
+        style.append("-fx-background-color: rgb(136, 68, 148);");
+        style.append("-fx-border-color: rgb(224, 58, 145);");
+        this.setStyle(style.toString());
         this.row = row;
         this.col = col;
         setPrefSize(50, 50);
@@ -22,7 +26,6 @@ public class CellView extends StackPane {
         shape.setFill(javafx.scene.paint.Color.TRANSPARENT);
         symbol = new Text();
         getChildren().addAll(shape,symbol);
-
     }
 
     // Mise à jour visuelle basée sur le contenu (Totem ou Token)
