@@ -14,6 +14,7 @@ public class Game implements Observable {
     private Player playerPink;
     private Player currentPlayer;
     private GameState gameState;
+    private Symbol toInsert;
 
     private List<Observer> observerList;
     private CommandManager commandManager;
@@ -39,6 +40,14 @@ public class Game implements Observable {
 
     public Pawn getPawnAt(Position position) {
         return this.board.getPawnAt(position);
+    }
+
+    public Symbol getToInsert(){
+        return toInsert;
+    }
+
+    public void setToInsert(Symbol toInsert){
+        this.toInsert = toInsert;
     }
 
 
@@ -108,16 +117,19 @@ public class Game implements Observable {
                     MoveCommand command = new MoveCommand(board, position, totem, board.getO().getX(),board.getO().getY());
                     commandManager.doIt(command);
                     this.gameState = GameState.Insert;
+                    notifyObservers();
                     return true;
                 }if(totem.getSymbol() == Symbol.X){
                     board.move(totem,position);
                     MoveCommand command = new MoveCommand(board,position,totem,board.getX().getX(),board.getX().getY());
                     commandManager.doIt(command);
                     this.gameState = GameState.Insert;
+                    notifyObservers();
                     return true;
                 }
             }
         }
+        this.toInsert = null;
         return false;
     }
 
@@ -134,6 +146,8 @@ public class Game implements Observable {
                 commandManager.doIt(command);
                 switchPlayer();
                 this.gameState = GameState.Move;
+                this.toInsert = null;
+                notifyObservers();
                 return true;
             }
         }
@@ -154,6 +168,7 @@ public class Game implements Observable {
             this.move(totem, posTotem.getX(), posTotem.getY());
             Position posToken = playerBlack.posToken(board, totem.getSymbol());
             this.insert(totem.getSymbol(), posToken.getX(), posToken.getY());
+            //notifyObservers();
             return true;
         }
         return false;
@@ -193,6 +208,7 @@ public class Game implements Observable {
             commandManager.undo();
             commandManager.undo();
             commandManager.undo();
+            //notifyObservers();
             return true;
         }
         return false;
@@ -201,6 +217,7 @@ public class Game implements Observable {
     public boolean undoInsertToken(){
         if(commandManager.canUndo()){
             commandManager.undo();
+            //notifyObservers();
             return true;
         }
         return false;
@@ -209,6 +226,7 @@ public class Game implements Observable {
     public boolean redoMoveTotem(){
         if(commandManager.canRedo()){
             commandManager.redo();
+            //notifyObservers();
             return true;
         }
         return false;
@@ -219,6 +237,7 @@ public class Game implements Observable {
             commandManager.redo();
             commandManager.redo();
             commandManager.redo();
+            //notifyObservers();
             return true;
         }
         return false;

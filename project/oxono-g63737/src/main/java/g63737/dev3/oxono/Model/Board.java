@@ -110,7 +110,7 @@ public class Board {
             this.board[this.x.getX()][this.x.getY()] = null;
             this.x.setX(p.getX());
             this.x.setY(p.getY());
-            this.board[this.o.getX()][this.o.getY()] = totem;
+            this.board[this.x.getX()][this.x.getY()] = totem;
         }
     }
 
