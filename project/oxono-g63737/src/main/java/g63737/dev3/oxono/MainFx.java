@@ -28,15 +28,15 @@ public class MainFx extends Application {
         //BoardView boardView = new BoardView(game.getSize());
 
         // Création des boutons avec gestionnaires intégrés
-        Button undoButton = new Button("Undo");
+        /*Button undoButton = new Button("Undo");
         Button redoButton = new Button("Redo");
         Button surrenderButton = new Button("Surrender");
-        ButtonView buttonView = new ButtonView(undoButton, redoButton, surrenderButton);
+        ButtonView buttonView = new ButtonView(undoButton, redoButton, surrenderButton);*/
 
         // Mise en place du layout principal
         BorderPane root = new BorderPane();
         //root.setCenter(boardView);       // Plateau au centre
-        root.setBottom(buttonView);      // Boutons en bas
+        //root.setBottom(buttonView);      // Boutons en bas
         // Messages en haut
 
         // Configuration de la scène et de la fenêtre

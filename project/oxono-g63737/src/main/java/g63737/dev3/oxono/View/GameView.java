@@ -13,6 +13,7 @@ public class GameView extends HBox implements Observer {
     private Game game;
     private BoardView boardView;
     private ButtonView buttonView;
+    private ContextView contextView;
 
     public GameView(Stage primaryStage, Game game, int size) {
         this.game = game;
@@ -21,19 +22,24 @@ public class GameView extends HBox implements Observer {
         // Initialiser les composants
         boardView = new BoardView(size);
 
-        Button undoButton = new Button("Undo");
+        /*Button undoButton = new Button("Undo");
         Button redoButton = new Button("Redo");
-        Button surrenderButton = new Button("Surrender");
-        buttonView = new ButtonView(undoButton, redoButton, surrenderButton);
+        Button surrenderButton = new Button("Surrender");*/
+        buttonView = new ButtonView();
+        contextView = new ContextView();
 
         //permet de créer l'action
-        this.buttonView.setUndoAction(e -> undoHelper());
+        this.buttonView.setUndoAction(e -> undo());
+        this.buttonView.setRedoAction(e -> redo());
+        this.buttonView.setSurrenderAction(e -> surrender());
+
+        this.getChildren().addAll(buttonView, boardView, contextView);
 
         // Création du layout principal
         BorderPane root = new BorderPane();
         root.setCenter(boardView); // Plateau de jeu au centre
         root.setBottom(buttonView); // Boutons en bas
-
+        root.setTop(contextView);
 
         // Création de la scène
         Scene scene = new Scene(root, 600, 600);
@@ -43,13 +49,26 @@ public class GameView extends HBox implements Observer {
     }
 
     //methode qui permet de faire
-    private void undoHelper() {
+    private void undo() {
         GameState state = this.game.getGameState();
         if (state == GameState.Move) {
             this.game.undoMoveTotem();
         } else if (state == GameState.Insert) {
             this.game.undoInsertToken();
         }
+    }
+
+    private void redo() {
+        GameState state = this.game.getGameState();
+        if (state == GameState.Move) {
+            this.game.redoMoveTotem();
+        } else if (state == GameState.Insert) {
+            this.game.redoInsertToken();
+        }
+    }
+
+    private void surrender() {
+
     }
 
     public CellView getCellAt(int row, int col) {
@@ -59,6 +78,7 @@ public class GameView extends HBox implements Observer {
     @Override
     public void update(Game game) {
         boardView.updateView(game);
+        contextView.updateView(game);
     }
 
 }

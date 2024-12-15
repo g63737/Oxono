@@ -12,10 +12,11 @@ public class ButtonView extends VBox {
     private Button redoButton;
     private Button surrenderButton;
 
-    public ButtonView( Button undoButton, Button redoButton, Button surrenderButton) {
-        this.undoButton = undoButton;
-        this.redoButton = redoButton;
-        this.surrenderButton = surrenderButton;
+    public ButtonView() {
+
+        this.undoButton = new Button("Undo");
+        this.redoButton = new Button("Redo");
+        this.surrenderButton = new Button("Surrender");
 
         // Ajouter les boutons à la VBox
         this.setSpacing(10); // Espacement entre les boutons
