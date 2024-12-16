@@ -50,6 +50,7 @@ public class ControllerFx implements Observer {
                 game.setToInsert(pawn.getSymbol());
                 gameView.highlightCellMoveTotem(totem);
                 System.out.println("Totem choisi : " + game.getToInsert());
+
             } else if (this.game.getToInsert() != null && pawn == null) {
                 Totem chosen = game.findTotem(game.getToInsert().toString());
                 if (chosen != null) {
@@ -78,6 +79,21 @@ public class ControllerFx implements Observer {
             endGame();
         }
     }
+
+    private void handleMove(int row, int col) {
+        Totem chosenTotem = game.findTotem(game.getToInsert().toString());
+        if (chosenTotem != null) {
+            boolean moveSuccessful = game.move(chosenTotem, row, col);
+            if (moveSuccessful) {
+                System.out.println("Totem déplacé avec succès en " + row + ", " + col);
+                game.setToInsert(null); // Réinitialise après un déplacement
+            } else {
+                System.out.println("Déplacement impossible !");
+            }
+            game.notifyObservers();
+        }
+    }
+
 
     private void endGame() {
         gameOver = true; // Active le drapeau pour désactiver les clics

@@ -40,20 +40,18 @@ public class CellView extends StackPane {
             Circle totemCircle = new Circle(25, javafx.scene.paint.Color.BLUE);  // Bleu pour les Totems
             shape = totemCircle;
             symbol.setText(totem.getSymbol().toString());
-            //Text totemSymbol = new Text(totem.getSymbol().toString());
             symbol.setFill(javafx.scene.paint.Color.WHITE);
             symbol.setFont(Font.font(18));// Texte blanc pour contraste
             getChildren().addAll(shape, symbol);
-            //System.out.println(getChildren());
 
         } else if (pawn instanceof Token) {
             Token token = (Token) pawn;
             Circle tokenCircle = new Circle(25, (token.getColor() == Color.PINK)
                     ? javafx.scene.paint.Color.PINK : javafx.scene.paint.Color.BLACK);
             shape = tokenCircle;
-            symbol.setText(token.getSymbol().toString());//Text totemSymbol = new Text(totem.getSymbol().toString());
+            symbol.setText(token.getSymbol().toString());
             symbol.setFill(javafx.scene.paint.Color.WHITE);
-            symbol.setFont(Font.font(18));// Texte blanc pour contraste
+            symbol.setFont(Font.font(18));
             getChildren().addAll(shape, symbol);
 
         } else {
@@ -61,7 +59,6 @@ public class CellView extends StackPane {
             symbol.setText("");
             getChildren().addAll(shape, symbol);
         }
-        // Si la cellule est vide, on garde juste le fond.
     }
 
     public void highlight(boolean isValid) {

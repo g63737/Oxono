@@ -48,6 +48,14 @@ public class Player {
         return strategy.randomTotem(board);
     }*/
 
+    public boolean hasTokenO() {
+        return this.token_O > 0;
+    }
+
+    public boolean hasTokenX() {
+        return this.token_X > 0;
+    }
+
     int decreaseX(){
         if(this.token_X < 0){
             throw new IllegalStateException("You don't have any X token left");

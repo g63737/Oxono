@@ -21,10 +21,6 @@ public class GameView extends HBox implements Observer {
 
         // Initialiser les composants
         boardView = new BoardView(size);
-
-        /*Button undoButton = new Button("Undo");
-        Button redoButton = new Button("Redo");
-        Button surrenderButton = new Button("Surrender");*/
         buttonView = new ButtonView();
         contextView = new ContextView();
 
@@ -37,8 +33,8 @@ public class GameView extends HBox implements Observer {
 
         // Création du layout principal
         BorderPane root = new BorderPane();
-        root.setCenter(boardView); // Plateau de jeu au centre
-        root.setBottom(buttonView); // Boutons en bas
+        root.setCenter(boardView);
+        root.setBottom(buttonView);
         root.setTop(contextView);
 
         // Création de la scène
@@ -48,7 +44,6 @@ public class GameView extends HBox implements Observer {
         primaryStage.show();
     }
 
-    //methode qui permet de faire
     private void undo() {
         GameState state = this.game.getGameState();
         if (state == GameState.Move) {
@@ -68,10 +63,7 @@ public class GameView extends HBox implements Observer {
     }
 
     private void surrender() {
-        // Appelle la méthode surrender du modèle
         this.game.surrender();
-
-        // Affiche une alerte pour informer du résultat
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Partie Terminée");
         alert.setHeaderText("Reddition !");
@@ -102,19 +94,6 @@ public class GameView extends HBox implements Observer {
             }
         }
     }
-
-
-    /*public void highlightInsertToken(Token token) {
-        for (int i = 0; i < game.getSize(); i++) {
-            for (int j = 0; j < game.getSize(); j++) {
-                Position position = new Position(i, j);
-                boolean isValid = game.isValidInsertToken(token,position); // Assurez-vous que cette méthode existe dans le modèle
-                CellView cell = getCellAt(i, j);
-                cell.highlight(isValid);
-            }
-        }
-    }*/
-
 
     @Override
     public void update(Game game) {

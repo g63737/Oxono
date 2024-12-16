@@ -8,6 +8,13 @@ import java.util.List;
 
 import static g63737.dev3.oxono.Model.Board.BOARD_SIZE;
 
+/**
+ * Represents a game of Oxono.
+ *
+ * The {@link Game} class manages the core logic of the game, including player actions,
+ * game state transitions, and interactions with the game board. It also implements the
+ * {@link Observable} interface to notify observers about changes in the game state.
+ */
 public class Game implements Observable {
     private Board board;
     private ComputerPlayer playerBlack;
@@ -21,6 +28,10 @@ public class Game implements Observable {
     private CommandManager commandManager;
 
 
+    /**
+     * Initializes a new game with an empty board, players, and a command manager
+     * to handle player actions.
+     */
     public Game() {
         this.board = new Board();
         this.playerPink = new Player(8, 8, Color.PINK);
@@ -30,28 +41,60 @@ public class Game implements Observable {
         this.observerList = new ArrayList<>();
         this.gameState = GameState.Move;
     }
+    /**
+     * Returns the current state of the game.
+     *
+     * @return The {@link GameState} representing the current phase of the game.
+     */
 
     public GameState getGameState() {
         return gameState;
     }
 
-
+    /**
+     * Returns the size of the game board.
+     *
+     * @return The size of the board.
+     */
     public int getSize() {
         return BOARD_SIZE;
     }
 
+    /**
+     * Retrieves the pawn located at the specified position on the board.
+     *
+     * @param position The {@link Position} to inspect.
+     * @return The {@link Pawn} at the given position, or null if the position is empty.
+     */
     public Pawn getPawnAt(Position position) {
         return this.board.getPawnAt(position);
     }
 
+    /**
+     * Gets the symbol to be inserted next.
+     *
+     * @return The {@link Symbol} to be inserted.
+     */
     public Symbol getToInsert(){
         return toInsert;
     }
 
+
+    /**
+     * Sets the symbol to be inserted.
+     *
+     * @param toInsert The {@link Symbol} to be set for insertion.
+     */
     public void setToInsert(Symbol toInsert){
         this.toInsert = toInsert;
     }
 
+    /**
+     * Checks for a win condition in the specified row.
+     *
+     * @param row The row to check.
+     * @return true if a player has won in this row; false otherwise.
+     */
 
     public boolean winRow(int row) {
         int count = 1; // initialiser le compteur
@@ -70,6 +113,12 @@ public class Game implements Observable {
         }
         return false; // pas de victoire trouvée
     }
+    /**
+     * Checks for a win condition in the specified column.
+     *
+     * @param col The column to check.
+     * @return true if a player has won in this column; false otherwise.
+     */
 
     public boolean winCol(int col) {
         int count = 1; //initialiser le compteur
@@ -88,6 +137,14 @@ public class Game implements Observable {
         return false;
     }
 
+    /**
+     * Updates the counter for consecutive matching pawns.
+     *
+     * @param count The current count of consecutive matches.
+     * @param currentPawn The current {@link Pawn} being checked.
+     * @param previousPawn The previous {@link Pawn} in the sequence.
+     * @return The updated count of matches.
+     */
     private int updateCounter(int count, Pawn currentPawn, Pawn previousPawn) {
         if (currentPawn instanceof Token && previousPawn instanceof Token) {
             Token currentToken = (Token) currentPawn;
@@ -101,6 +158,11 @@ public class Game implements Observable {
         return 1; // Réinitialiser le compteur si les couleurs ou symboles diffèrent ou si un des pions n'est pas un jeton
     }
 
+    /**
+     * Checks if the game is a draw.
+     *
+     * @return true if the board is full and no player has won; false otherwise.
+     */
     public boolean draw() {
         if (board.isFull()) {
             System.out.println("End of the game, no one won !");
@@ -110,6 +172,9 @@ public class Game implements Observable {
         }
     }
 
+    /**
+     * Handles a player surrendering, ending the game and declaring the other player as the winner.
+     */
     public void surrender() {
         if (gameOver) {
             System.out.println("La partie est déjà terminée.");
@@ -123,8 +188,22 @@ public class Game implements Observable {
         notifyObservers();
     }
 
+    /**
+     * Executes a move with the specified totem to a given position.
+     *
+     * @param totem The {@link Totem} to move.
+     * @param row The target row.
+     * @param col The target column.
+     * @return true if the move is valid and executed; false otherwise.
+     */
+
     public boolean move(Totem totem, int row, int col) {
         if(gameState == GameState.Move){
+            if (totem.getSymbol() == Symbol.O && !currentPlayer.hasTokenO()) {
+                return false;
+            } else if (totem.getSymbol() == Symbol.X && !currentPlayer.hasTokenX()) {
+                return false;
+            }
             Position position = new Position(row, col);
             if (board.isValidMove(totem, position)) {
                 this.toInsert = totem.getSymbol();
@@ -149,9 +228,14 @@ public class Game implements Observable {
         return false;
     }
 
-
-
-
+    /**
+     * Attempts to insert a token with the given symbol at the specified position on the board.
+     *
+     * @param symbol The {@link Symbol} of the token to be inserted.
+     * @param row The row index where the token should be inserted.
+     * @param col The column index where the token should be inserted.
+     * @return true if the insertion is valid and successfully performed; false otherwise.
+     */
     public boolean insert(Symbol symbol, int row, int col) {
         if(gameState == GameState.Insert){
             Position position = new Position(row, col);
@@ -169,6 +253,10 @@ public class Game implements Observable {
         }
         return false;
     }
+
+    /**
+     * Switches the current player to the other player.
+     */
     private void switchPlayer() {
         if (this.currentPlayer == playerBlack) {
             this.currentPlayer = playerPink;
@@ -176,6 +264,13 @@ public class Game implements Observable {
             this.currentPlayer = playerBlack;
         }
     }
+
+    /**
+     * Executes the computer player's turn. The computer moves a random totem to a valid position
+     * and inserts a token based on its strategy.
+     *
+     * @return true if the computer successfully completes its turn; false otherwise.
+     */
 
    public boolean computerTurn(){
         if(this.currentPlayer == playerBlack){
@@ -190,41 +285,47 @@ public class Game implements Observable {
         return false;
    }
 
+    /**
+     * Retrieves the current player.
+     *
+     * @return The {@link Player} object representing the current player.
+     */
     public Player getPlayer() {
         return this.currentPlayer;
 
     }
 
-    /*public void computerPlayer(){
-        Totem totem = currentPlayer.randomTotem(board);
-        Position movePos = currentPlayer.moveTotem(board,totem);
-        this.move(totem, movePos.getX(), movePos.getY());
-        Position insertPos = currentPlayer.insertToken(board, totem.getSymbol());
-        this.insert(totem.getSymbol(),insertPos.getX(),insertPos.getY());
-    }*/
-
-
-    /*public void decreaseToken(Symbol symbol) {
-        if (symbol == Symbol.X) {
-            currentPlayer.decreaseX(); // Appelle la méthode dans Player
-        } else if (symbol == Symbol.O) {
-            currentPlayer.decreaseO(); // Appelle la méthode dans Player
-        } else {
-            throw new IllegalArgumentException("Invalid symbol: " + symbol);
-        }
-    }*/
+    /**
+     * Finds a {@link Totem} on the board based on its string representation.
+     *
+     * @param str The string representation of the totem.
+     * @return The {@link Totem} object if found; null otherwise.
+     */
 
     public Totem findTotem(String str) {
         return this.board.findTotem(str);
     }
 
+    /**
+     * Checks if a move for the specified totem to the given position is valid.
+     *
+     * @param totem The {@link Totem} to move.
+     * @param position The {@link Position} to validate.
+     * @return true if the move is valid; false otherwise.
+     */
     public boolean isValidMoveTotem(Totem totem, Position position){
         return board.isValidMove(totem,position);
     }
 
-    public boolean isValidInsertToken(Token token, Position position){
+    /*public boolean isValidInsertToken(Token token, Position position){
         return board.isValidInsert(token,position);
-    }
+    }*/
+
+    /**
+     * Undoes the last totem move.
+     *
+     * @return true if the undo was successful; false otherwise.
+     */
 
     public boolean undoMoveTotem(){
         if(commandManager.canUndo()){
@@ -239,6 +340,13 @@ public class Game implements Observable {
         return false;
     }
 
+
+
+    /**
+     * Undoes the last token insertion.
+     *
+     * @return true if the undo was successful; false otherwise.
+     */
     public boolean undoInsertToken(){
         if(commandManager.canUndo()){
             commandManager.undo();
@@ -249,6 +357,12 @@ public class Game implements Observable {
         return false;
     }
 
+    /**
+     * Redoes the last undone totem move.
+     *
+     * @return true if the redo was successful; false otherwise.
+     */
+
     public boolean redoMoveTotem(){
         if(commandManager.canRedo()){
             commandManager.redo();
@@ -258,6 +372,11 @@ public class Game implements Observable {
         }
         return false;
     }
+    /**
+     * Redoes the last undone token insertion.
+     *
+     * @return true if the redo was successful; false otherwise.
+     */
 
     public boolean redoInsertToken() {
         if (commandManager.canRedo()) {
@@ -280,6 +399,8 @@ public class Game implements Observable {
             return new int[]{playerBlack.getToken_O(), playerBlack.getToken_X()};
         }
     }
+
+    
 
     public int freeCasesLeft() {
         return board.freeCasesLeft();

@@ -107,16 +107,6 @@ public class Board {
         throw new IllegalArgumentException("Invalide totem Symbol : " + symbolTotem);
     }
 
-    /*private Position getTokenPosition(Token token) {
-        Symbol symbolToken = token.getSymbol();
-        if (symbolToken == Symbol.O) {
-            return this.o; // Retourne directement la position de O
-        } else if (symbolToken == Symbol.X) {
-            return this.x; // Retourne directement la position de X
-        }
-        throw new IllegalArgumentException("Invalide totem Symbol : " + symbolToken);
-    }*/
-
     /**
      * Moves a Totem to a new position.
      *
@@ -204,6 +194,20 @@ public class Board {
         return Collections.unmodifiableList(positionsValid);
     }
 
+    /**
+     * Searches for and returns a totem that matches the specified symbol.
+     *
+     * This method scans the game board for a totem that matches the symbol passed as the input parameter.
+     * The symbol is determined based on the input string: "o" corresponds to {@link Symbol#O},
+     * and any other value corresponds to {@link Symbol#X}.
+     * If a matching totem is found, it is returned. If no totem is found, an {@link IllegalArgumentException}
+     * is thrown indicating no totem exists for the given symbol.
+     *
+     * @param str The string representing the symbol of the totem to search for ("o" for {@link Symbol#O},
+     *            any other value for {@link Symbol#X}).
+     * @return The totem that matches the specified symbol.
+     * @throws IllegalArgumentException If no totem with the specified symbol is found on the board.
+     */
     public Totem findTotem(String str) {
         Symbol symbol = (str.equalsIgnoreCase("o")) ? Symbol.O : Symbol.X;
         for (int i = 0; i < BOARD_SIZE; i++) {
@@ -241,13 +245,37 @@ public class Board {
         }
     }
 
+    /**
+     * Inserts a token at the specified position on the board.
+     *
+     * @param token The token to be inserted.
+     * @param p The position where the token will be inserted.
+     * @throws ArrayIndexOutOfBoundsException if the position is outside the board's boundaries.
+     */
     public void insert(Token token, Position p) {
         this.board[p.getX()][p.getY()] = token;
     }
+
+    /**
+     * Removes the token at the specified position on the board.
+     * @param p The position from which the token will be removed.
+     * @throws ArrayIndexOutOfBoundsException if the position is outside the board's boundaries.
+     */
     public void remove(Position p){
         board[p.getX()][p.getY()] = null;
     }
 
+    /**
+     * Checks whether inserting a token at the specified position is valid.
+     *
+     * A valid insertion is determined based on the game rules, particularly regarding
+     * adjacent cells to the totem associated with the token. If no adjacent cells are valid,
+     * any empty cell on the board becomes valid for insertion.
+     *
+     * @param token The token to be inserted.
+     * @param p The position to check for valid insertion.
+     * @return {@code true} if the insertion is valid; {@code false} otherwise.
+     */
     public boolean isValidInsert(Token token, Position p){
         int totemRow = (token.getSymbol() == Symbol.O) ? this.o.getX() : this.x.getX();
         int totemCol = (token.getSymbol() == Symbol.O) ? this.o.getY() : this.x.getY();
@@ -277,6 +305,16 @@ public class Board {
         return positionsValid.contains(p);
     }
 
+    /**
+     * Returns a list of valid positions for inserting a token based on the given symbol.
+     *
+     * Valid positions are calculated based on the cells adjacent to the totem
+     * corresponding to the symbol. If no adjacent positions are valid, all empty cells
+     * on the board are included in the list.
+     *
+     * @param symbol The symbol of the token to be inserted.
+     * @return An unmodifiable list of valid positions for insertion.
+     */
     public List<Position> getValidInserts(Symbol symbol){
         int totemRow = (symbol == Symbol.O) ? this.o.getX() : this.x.getX();
         int totemCol = (symbol == Symbol.O) ? this.o.getY() : this.x.getY();
@@ -305,6 +343,11 @@ public class Board {
         }
         return Collections.unmodifiableList(positionsValid);
     }
+    /**
+     * Checks if the board is completely full, meaning no cells are empty.
+     *
+     * @return {@code true} if the board is full; {@code false} otherwise.
+     */
 
     public boolean isFull() {
         for (int row = 0; row < BOARD_SIZE; row++) {
@@ -317,6 +360,11 @@ public class Board {
         return true;
     }
 
+    /**
+     * Returns the number of remaining empty cells on the board.
+     *
+     * @return The number of empty cells.
+     */
     public int freeCasesLeft() {
         int cpt = 0;
         for (int row = 0; row < BOARD_SIZE; row++) {
@@ -328,7 +376,12 @@ public class Board {
         }
         return cpt;
     }
-
+    /**
+     * Checks whether a given position is within the boundaries of the board.
+     *
+     * @param p The position to be checked.
+     * @return {@code true} if the position is within the board's boundaries; {@code false} otherwise.
+     */
     public boolean isInside(Position p){
         int x = p.getX();
         int y = p.getY();
