@@ -13,18 +13,13 @@ public class Board {
 
     private Position o;
     public static final int BOARD_SIZE = 6;
-    public Board() {
 
+    /**
+     * Initializes the board with the default size and starting positions for Totems.
+     */
+    public Board() {
         this.board = new Pawn[BOARD_SIZE][BOARD_SIZE];
         this.setStartTotem();
-    }
-
-    //public Pawn[][] getBoard() {
-    //return board;
-    //}
-
-    public void setBoard(Pawn[][] board) {
-        this.board = board;
     }
 
     public Position getX() {
@@ -43,6 +38,9 @@ public class Board {
         this.o = o;
     }
 
+    /**
+     * Initializes the starting positions of the Totems on the board.
+     */
     public void setStartTotem() {
         this.board[(BOARD_SIZE - 1) / 2][(BOARD_SIZE - 1) / 2] = new Totem(Symbol.O);
         this.board[((BOARD_SIZE - 1) / 2) + 1][((BOARD_SIZE - 1) / 2) + 1] = new Totem(Symbol.X);
@@ -50,6 +48,13 @@ public class Board {
         this.setX(new Position(((BOARD_SIZE - 1) / 2) + 1, ((BOARD_SIZE - 1) / 2) + 1));
     }
 
+    /**
+     * Retrieves the pawn at the given position.
+     *
+     * @param position The position to check.
+     * @return The pawn at the specified position, or null if the position is empty.
+     * @throws IllegalArgumentException If the position is out of bounds.
+     */
     public Pawn getPawnAt(Position position) {
         int row = position.getX();
         int col = position.getY();
@@ -60,6 +65,14 @@ public class Board {
         return null;
     }
 
+    /**
+     * Validates whether the given row and column are within the board's bounds.
+     *
+     * @param row The row index.
+     * @param col The column index.
+     * @throws IllegalArgumentException If the row or column is out of bounds.
+     */
+
     public void checkRowCol(int row, int col) {
         if (row < 0 || row >= BOARD_SIZE) {
             throw new IllegalArgumentException("Invalid row : " + row);
@@ -68,6 +81,13 @@ public class Board {
             throw new IllegalArgumentException("Invalid col : " + col);
         }
     }
+
+    /**
+     * Checks if a position on the board is empty.
+     *
+     * @param p The position to check.
+     * @return True if the position is empty, false otherwise.
+     */
 
     public boolean isEmpty(Position p) {
         int posX = p.getX();
@@ -97,6 +117,12 @@ public class Board {
         throw new IllegalArgumentException("Invalide totem Symbol : " + symbolToken);
     }*/
 
+    /**
+     * Moves a Totem to a new position.
+     *
+     * @param totem The Totem to move.
+     * @param p The new position.
+     */
     public void move(Totem totem, Position p) {
         Symbol totemSymbol = totem.getSymbol();
         if (totemSymbol == Symbol.O) {
@@ -114,6 +140,13 @@ public class Board {
         }
     }
 
+    /**
+     * Validates if a move is legal for a given Totem.
+     *
+     * @param totem The Totem to move.
+     * @param p The target position.
+     * @return True if the move is valid, false otherwise.
+     */
     public boolean isValidMove(Totem totem, Position p) {
         Position totemPosition = getTotemPosition(totem);
         int totemRow = totemPosition.getX(),totemCol = totemPosition.getY();
@@ -138,6 +171,13 @@ public class Board {
         }
         return positionsValid.contains(p);
     }
+
+    /**
+     * Retrieves all valid moves for a given Totem.
+     *
+     * @param totem The Totem for which to retrieve valid moves.
+     * @return An unmodifiable list of valid positions.
+     */
 
     public List<Position> getValidMoves(Totem totem) {
         Position totemPosition = getTotemPosition(totem);

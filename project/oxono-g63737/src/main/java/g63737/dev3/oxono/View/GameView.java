@@ -1,8 +1,8 @@
 package g63737.dev3.oxono.View;
-import g63737.dev3.oxono.Model.Game;
-import g63737.dev3.oxono.Model.GameState;
+import g63737.dev3.oxono.Model.*;
 import g63737.dev3.oxono.Util.Observer;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
@@ -74,6 +74,29 @@ public class GameView extends HBox implements Observer {
     public CellView getCellAt(int row, int col) {
         return this.boardView.getCellAt(row, col);
     }
+
+    public void highlightCellMoveTotem(Totem totem) {
+        for (int i = 0; i < game.getSize(); i++) {
+            for (int j = 0; j < game.getSize(); j++) {
+                Position position = new Position(i, j);
+                boolean isValid = game.isValidMoveTotem(totem,position); // Assurez-vous que cette méthode existe dans le modèle
+                CellView cell = getCellAt(i, j);
+                cell.highlight(isValid);
+            }
+        }
+    }
+
+    public void highlightInsertToken(Token token) {
+        for (int i = 0; i < game.getSize(); i++) {
+            for (int j = 0; j < game.getSize(); j++) {
+                Position position = new Position(i, j);
+                boolean isValid = game.isValidInsertToken(token,position); // Assurez-vous que cette méthode existe dans le modèle
+                CellView cell = getCellAt(i, j);
+                cell.highlight(isValid);
+            }
+        }
+    }
+
 
     @Override
     public void update(Game game) {

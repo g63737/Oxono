@@ -3,6 +3,7 @@ package g63737.dev3.oxono.View;
 import g63737.dev3.oxono.Model.Pawn;
 import g63737.dev3.oxono.Model.Position;
 import g63737.dev3.oxono.Model.Totem;
+import javafx.geometry.Pos;
 import javafx.scene.layout.GridPane;
 import g63737.dev3.oxono.Model.Game;
 
@@ -14,6 +15,10 @@ public class BoardView extends GridPane {
         this.size = size;
         this.cells = new CellView[size][size];
         initializeBoard();
+
+        this.setAlignment(Pos.CENTER); // Centre le plateau dans son conteneur parent
+        this.setHgap(5); // Optionnel : espace horizontal entre les cellules
+        this.setVgap(5); // Optionnel : espace vertical entre les cellules
     }
 
     private void initializeBoard() {

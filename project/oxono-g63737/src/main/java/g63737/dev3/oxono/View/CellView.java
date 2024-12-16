@@ -61,7 +61,15 @@ public class CellView extends StackPane {
             symbol.setText("");
             getChildren().addAll(shape, symbol);
         }
-        // Si la cellu.e est vide, on garde juste le fond.
+        // Si la cellule est vide, on garde juste le fond.
+    }
+
+    public void highlight(boolean isValid) {
+        if (isValid) {
+            this.setStyle("-fx-background-color: rgb(68, 148, 68);"); // Vert pour les cellules valides
+        } else {
+            this.setStyle("-fx-background-color: rgb(148, 68, 68);"); // Rouge pour les cellules invalides
+        }
     }
 
     // Méthode pour obtenir la position

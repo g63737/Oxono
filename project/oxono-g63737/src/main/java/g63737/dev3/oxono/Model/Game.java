@@ -34,6 +34,7 @@ public class Game implements Observable {
         return gameState;
     }
 
+
     public int getSize() {
         return BOARD_SIZE;
     }
@@ -59,8 +60,10 @@ public class Game implements Observable {
 
             count = updateCounter(count, currentPawn, previousPawn); // appelle la fonction utilitaire
 
-            if (count == 4) { // condition de victoire
-                switchPlayer(); //afin d'éviter que le perdant gagne a la place du gagnat dans le insert, car après un insert, on switch de player
+            if (count == 4) {// condition de victoire
+                gameState = GameState.Win;
+                switchPlayer(); //afin d'éviter que le perdant gagne a la place du gagnant dans le insert, car après un insert, on switch de player
+                notifyObservers();
                 return true;
             }
         }
@@ -75,7 +78,9 @@ public class Game implements Observable {
 
             count = updateCounter(count, currentPawn, previousPawn);
             if (count == 4) {
+                gameState = GameState.Win;
                 switchPlayer();
+                notifyObservers();
                 return true;
             }
         }
@@ -201,6 +206,14 @@ public class Game implements Observable {
 
     public Totem findTotem(String str) {
         return this.board.findTotem(str);
+    }
+
+    public boolean isValidMoveTotem(Totem totem, Position position){
+        return board.isValidMove(totem,position);
+    }
+
+    public boolean isValidInsertToken(Token token, Position position){
+        return board.isValidInsert(token,position);
     }
 
     public boolean undoMoveTotem(){
