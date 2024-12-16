@@ -67,10 +67,16 @@ public class CellView extends StackPane {
     public void highlight(boolean isValid) {
         if (isValid) {
             this.setStyle("-fx-background-color: rgb(68, 148, 68);"); // Vert pour les cellules valides
-        } else {
-            this.setStyle("-fx-background-color: rgb(148, 68, 68);"); // Rouge pour les cellules invalides
+        }else{
+            this.resetStyle();
         }
     }
+    public void resetStyle() {
+        this.setStyle("-fx-background-color: rgb(136, 68, 148);"); // Couleur de base
+    }
+
+
+
 
     // Méthode pour obtenir la position
     public Position getPosition() {

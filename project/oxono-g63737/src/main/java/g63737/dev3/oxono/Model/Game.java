@@ -15,6 +15,7 @@ public class Game implements Observable {
     private Player currentPlayer;
     private GameState gameState;
     private Symbol toInsert;
+    private boolean gameOver;
 
     private List<Observer> observerList;
     private CommandManager commandManager;
@@ -109,9 +110,18 @@ public class Game implements Observable {
         }
     }
 
-    /*public boolean surrender(char quit) {
-        return quit == 'q';
-    }*/
+    public void surrender() {
+        if (gameOver) {
+            System.out.println("La partie est déjà terminée.");
+            return;
+        }
+        Player loser = currentPlayer;
+        Player winner = (loser == playerPink) ? playerBlack : playerPink;
+        gameOver = true;
+        System.out.println("Le joueur " + loser + " s'est rendu.");
+        System.out.println("Le joueur " + winner + " est déclaré vainqueur !");
+        notifyObservers();
+    }
 
     public boolean move(Totem totem, int row, int col) {
         if(gameState == GameState.Move){

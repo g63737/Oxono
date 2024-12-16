@@ -17,7 +17,7 @@ public class ControllerFx implements Observer {
         this.game = game;
         this.gameView = gameView;
         this.game.registered(this);
-        this.gameOver = false; // Initialise le drapeau
+        this.gameOver = false;
         for (int i = 0; i < game.getSize(); i++) {
             for (int j = 0; j < game.getSize(); j++) {
                 gameView.getCellAt(i, j).setOnMouseClicked(this::click);
@@ -38,6 +38,7 @@ public class ControllerFx implements Observer {
             System.out.println("La partie est terminée ! Aucune autre action n'est possible.");
             return; // Arrête les clics si la partie est finie
         }
+        gameView.clearHighlight();
 
         CellView cellView = (CellView) event.getSource();
         int row = GridPane.getRowIndex(cellView);
@@ -47,6 +48,7 @@ public class ControllerFx implements Observer {
         if (game.getGameState() == GameState.Move) {
             if (this.game.getToInsert() == null && pawn instanceof Totem totem) {
                 game.setToInsert(pawn.getSymbol());
+                gameView.highlightCellMoveTotem(totem);
                 System.out.println("Totem choisi : " + game.getToInsert());
             } else if (this.game.getToInsert() != null && pawn == null) {
                 Totem chosen = game.findTotem(game.getToInsert().toString());
@@ -66,6 +68,15 @@ public class ControllerFx implements Observer {
         if (game.winRow(row) || game.winCol(col)) {
             endGame();
         }
+        if(game.getGameState() == GameState.Surrender){
+            game.surrender();
+            endGame();
+        }
+        if(game.getGameState() == GameState.Draw){
+            game.draw();
+            showDrawMessage();
+            endGame();
+        }
     }
 
     private void endGame() {
@@ -79,6 +90,13 @@ public class ControllerFx implements Observer {
         alert.setTitle("Partie Terminée");
         alert.setHeaderText("Victoire !");
         alert.setContentText(game.getPlayer() + " a gagné la partie !");
+        alert.showAndWait();
+    }
+    private void showDrawMessage() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Partie Terminée");
+        alert.setHeaderText("Égalité !");
+        alert.setContentText("La partie est terminée sur un score nul. Aucun joueur n'a gagné.");
         alert.showAndWait();
     }
 

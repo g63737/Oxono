@@ -68,7 +68,15 @@ public class GameView extends HBox implements Observer {
     }
 
     private void surrender() {
+        // Appelle la méthode surrender du modèle
+        this.game.surrender();
 
+        // Affiche une alerte pour informer du résultat
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Partie Terminée");
+        alert.setHeaderText("Reddition !");
+        alert.setContentText("Le joueur " + this.game.getPlayer() + " s'est rendu. L'autre joueur a gagné !");
+        alert.showAndWait();
     }
 
     public CellView getCellAt(int row, int col) {
@@ -86,7 +94,17 @@ public class GameView extends HBox implements Observer {
         }
     }
 
-    public void highlightInsertToken(Token token) {
+    public void clearHighlight() {
+        for (int i = 0; i < game.getSize(); i++) {
+            for (int j = 0; j < game.getSize(); j++) {
+                CellView cell = getCellAt(i, j);
+                cell.setStyle("-fx-background-color: rgb(136, 68, 148);"); // Couleur de base du plateau
+            }
+        }
+    }
+
+
+    /*public void highlightInsertToken(Token token) {
         for (int i = 0; i < game.getSize(); i++) {
             for (int j = 0; j < game.getSize(); j++) {
                 Position position = new Position(i, j);
@@ -95,7 +113,7 @@ public class GameView extends HBox implements Observer {
                 cell.highlight(isValid);
             }
         }
-    }
+    }*/
 
 
     @Override
