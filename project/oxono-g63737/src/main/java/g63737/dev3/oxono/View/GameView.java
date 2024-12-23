@@ -8,7 +8,7 @@ import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 
-public class GameView extends HBox implements Observer {
+public class GameView extends HBox {
 
     private Game game;
     private BoardView boardView;
